@@ -62,4 +62,8 @@ open(OUT+'manifest.webmanifest','w',encoding='utf-8').write('''{
 }
 ''')
 open(OUT+'robots.txt','w').write('User-agent: *\nAllow: /\n')
-print('built',ver,len(s))
+ESTAT=(os.environ.get('ESTAT') or (open(os.path.join(HERE,'..','ESTAT')).read() if os.path.exists(os.path.join(HERE,'..','ESTAT')) else 'oberta')).strip().lower()
+if ESTAT=='tancada':
+    open(OUT+'index.html','w',encoding='utf-8').write(open(os.path.join(HERE,'tancat.html'),encoding='utf-8').read())
+    open(OUT+'robots.txt','w').write('User-agent: *\nDisallow: /\n')
+print('built',ver,len(s),'estat:',ESTAT)
