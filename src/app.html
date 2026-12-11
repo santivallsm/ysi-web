@@ -514,14 +514,14 @@ const DERBY=[['SPO','OVI'],['LPA','TEN'],['SAB','GIR'],['GIR','AND'],['CAS','ELD
  ['t9820','t800'],['t9404','t8160'],['t17588','t22138'],['t9686','t9393'],['t20277','t5283'],['t9811','t9400'],['t9405','t5273'],['t9783','t9381'],['t9691','t8160'],['t9594','t17588'],
  ['t9770','t9601'],['t9382','t5259'],['t9802','t9574'],['t9415','t9574'],['t9765','t730'],['t9756','t9764'],['t5267','t15358'],['t22569','t5267'],['t7522','t24723'],['t9410','t9765'],['t9398','t9756'],
  ['t26543','t22142'],['t9736','t9387'],['t9895','t5257'],['t9587','t9724'],['t9714','t9900'],['t5253','t9899'],['t9412','t9572'],['t9588','t9736'],['t717','t9587'],['t5271','t9791']];
-function splash(){const T1=DATA.L1.T,C1=Object.keys(T1),sh1=c=>T1[c][1],sw=c=>shirt(c,T1);const el=$('splash');let seen=false;try{seen=sessionStorage.getItem('ysi-splash')==='1';sessionStorage.setItem('ysi-splash','1')}catch(e){}
+function splash(){const ts=(key,...a)=>{const v=I.es[key]??I.ca[key];return typeof v==='function'?v(...a):v};const T1=DATA.L1.T,C1=Object.keys(T1),sh1=c=>T1[c][1],sw=c=>shirt(c,T1);const el=$('splash');let seen=false;try{seen=sessionStorage.getItem('ysi-splash')==='1';sessionStorage.setItem('ysi-splash','1')}catch(e){}
  if(seen){el.remove();return}
  const ok=DERBY.filter(d=>T1[d[0]]&&T1[d[1]]),mine=(LG==='L1'&&S.picked&&T1[S.st])?S.st:null,rnd=a=>a[Math.floor(Math.random()*a.length)];
  let pr=mine&&ok.find(d=>d.includes(mine));pr=pr?(pr[0]===mine?pr:[pr[1],pr[0]]):(mine?[mine,rnd(C1.filter(c=>c!==mine))]:(ok.length?rnd(ok.slice(0,4)):C1.slice(0,2)));
  const[A,B]=pr,isD=ok.some(d=>d.includes(A)&&d.includes(B)),oth=C1.filter(c=>c!==A&&c!==B).sort(()=>Math.random()-.5).slice(0,5),[o0,o1,o2,x1,x2]=oth,H=46;
  const pts={[o0]:32,[B]:32,[o1]:31,[A]:30,[o2]:28};
- $('spk').textContent=t('skip');$('sgo').textContent=t('start');const ready=()=>$('sgo').classList.add('on');
- if(isD)$('sdb').textContent='⚔️ '+t('derbi')+': '+sh1(A)+' – '+sh1(B);
+ $('spk').textContent=ts('skip');$('sgo').textContent=ts('start');const ready=()=>$('sgo').classList.add('on');
+ if(isD)$('sdb').textContent='⚔️ '+ts('derbi')+': '+sh1(A)+' – '+sh1(B);
  const card=(k,h,a)=>`<div class="tm"><div class="te">${sw(h)}<span>${sh1(h)}</span></div><div><div class="sc"><span id="${k}h">–</span>:<span id="${k}a">–</span></div><span class="pl" id="${k}P">+</span></div><div class="te">${sw(a)}<span>${sh1(a)}</span></div></div><div class="bt"><span id="${k}1">1 · 48%</span><span>X · 27%</span><span id="${k}2">2 · 25%</span></div><div class="ok" id="${k}ok">✓</div>`;
  const m1=$('spm1'),m2=$('spm2');m1.innerHTML=card('q',A,x1);m2.innerHTML=card('r',B,x2);
  const ul=$('spl'),rows=[o0,B,o1,A,o2];
@@ -535,9 +535,9 @@ function splash(){const T1=DATA.L1.T,C1=Object.keys(T1),sh1=c=>T1[c][1],sw=c=>sh
  const end=()=>{if(done)return;done=true;tm.forEach(clearTimeout);el.classList.add('out');setTimeout(()=>el.remove(),550)};
  el.onclick=end;
  const fin=()=>{pts[A]=33;place([A,o0,B,o1,o2]);arw(A,1);arw(B,0)};
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(isD)$('sdb').classList.add('on');ul.classList.add('on');fin();$('sps').textContent=t('spl',sh1(A));$('sps').classList.add('on');ready();return}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){if(isD)$('sdb').classList.add('on');ul.classList.add('on');fin();$('sps').textContent=ts('spl',sh1(A));$('sps').classList.add('on');ready();return}
  at(500,()=>{if(isD)$('sdb').classList.add('on')});
- at(900,()=>{m1.classList.add('on');$('spc').textContent=t('spA');$('spc').classList.add('on')});
+ at(900,()=>{m1.classList.add('on');$('spc').textContent=ts('spA');$('spc').classList.add('on')});
  at(1600,()=>{go('q1');cur.classList.add('on')});
  at(2200,()=>{tap();$('q1').classList.add('sel');set('q',1,0,'h')});
  at(2800,()=>go('qP'));
@@ -548,8 +548,8 @@ function splash(){const T1=DATA.L1.T,C1=Object.keys(T1),sh1=c=>T1[c][1],sw=c=>sh
  at(5400,()=>{tap();$('r2').classList.add('sel');set('r',0,1,'a')});
  at(5900,()=>{cur.classList.remove('on');$('rok').classList.add('on')});
  at(6500,()=>{m2.classList.add('gone');$('spc').classList.remove('on')});
- at(6900,()=>{ul.classList.add('on');$('spc').textContent=t('spB');$('spc').classList.add('on')});
- at(8000,()=>{$('spc').classList.remove('on');$('sps').textContent=t('spl',sh1(A));$('sps').classList.add('on')});
+ at(6900,()=>{ul.classList.add('on');$('spc').textContent=ts('spB');$('spc').classList.add('on')});
+ at(8000,()=>{$('spc').classList.remove('on');$('sps').textContent=ts('spl',sh1(A));$('sps').classList.add('on')});
  at(8600,()=>{ul.querySelector('.me').classList.add('up');fin()});
  at(9600,()=>{ul.querySelector('.me').classList.remove('up');ready()});
 }
