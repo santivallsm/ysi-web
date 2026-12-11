@@ -33,6 +33,10 @@ rep('<title>¿Y si...?</title>','<title>¿Y si...?</title>\n'+head)
 ver=time.strftime('%Y%m%d%H%M')
 sw_reg=f"<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v={ver}'))</script>"
 i=s.rfind('</body>'); s=s[:i]+sw_reg+'\n'+s[i:]
+# Cloudflare Web Analytics (anonymous, no cookies) - token from santi's Cloudflare account, 11 Dec 2026
+CF_TOKEN='b764ba1bb1ce48a78d563d6af3c8e80d'
+cf=f"""<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "{CF_TOKEN}"}}'></script>"""
+i=s.rfind('</body>'); s=s[:i]+cf+'\n'+s[i:]
 open(OUT+'index.html','w',encoding='utf-8').write(s)
 files=['./','index.html','manifest.webmanifest','favicon.ico','og-image.jpg']+['icons/'+f for f in sorted(os.listdir(OUT+'icons'))]+['fonts/'+f for f in sorted(os.listdir(OUT+'fonts'))]
 open(OUT+'sw.js','w').write(f"""// ¿Y si...? service worker · {ver}
