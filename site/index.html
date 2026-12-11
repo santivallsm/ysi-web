@@ -289,7 +289,16 @@ table.hm th.zup{box-shadow:inset 0 -3px 0 var(--up)}table.hm th.zpo{box-shadow:i
 }
 @media(min-width:1100px) and (max-width:1500px){main{grid-template-columns:1fr 1.3fr}#vE{grid-column:1/-1}.sgrid .wide2{grid-column:1/-1}}
 table.stt .rx{display:inline-flex;gap:3px}table.stt .rx i{width:10px;height:10px;border-radius:50%}
-@media(min-width:1100px){main>section:not(#vS){max-height:calc(100vh - 185px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}main>section:not(#vS) .dh{position:sticky;top:0;z-index:5;background:var(--app)}}
+#dnav{display:none}.sidx{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}.sidx button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 13px;font:600 13px Barlow,sans-serif;cursor:pointer}.sidx button:hover{background:var(--top);color:var(--on);border-color:var(--top)}#sgrid>*{scroll-margin-top:70px}
+@media(min-width:1100px){
+ html{scroll-behavior:smooth}
+ #dnav{display:flex;gap:6px;position:sticky;top:0;z-index:30;padding:8px 26px;background:color-mix(in srgb,var(--app) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+ #dnav button{border:0;border-radius:99px;padding:9px 18px;background:transparent;color:var(--mute);font:700 15px Barlow,sans-serif;cursor:pointer}
+ #dnav button:hover{background:var(--soft);color:var(--ink)}
+ #dnav button.on{background:var(--top);color:var(--on)}
+ #dnav .sp{flex:1}
+ main>section{scroll-margin-top:70px}
+}
 
 .xg3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px;align-items:start}
 .xt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:6px}
@@ -369,6 +378,7 @@ table.grx tr.me td:not(.gw):not(.gd):not(.gl):not(.pr):not(.x){background:color-
 <div class="app">
   <header class="bar"><div class="lng" id="lng" hidden role="group" aria-label="Idioma"></div><div class="dteam" id="dteam"></div><div class="dtb" id="dtb"><button id="dtL"></button><button id="dtT"></button><button id="dtR"></button></div><h1>¿Y si...?</h1><p id="sub">Pronostica les 25 jornades que falten i mira com acaba la lliga</p></header>
   <div class="strip" id="strip" role="tablist" aria-label="Jornades"></div>
+  <nav id="dnav" aria-label="Seccions"><button data-go="vJ"></button><button data-go="vT"></button><button data-go="vE"></button><button data-go="vS"></button><span class="sp"></span><button data-go="top">↑</button></nav>
   <main>
     <section id="vJ"><h2 class="dh" id="dhJ">Jornada</h2>
       <div class="jh"><h2 id="jt">Jornada 18</h2><span id="jd"></span></div>
@@ -397,7 +407,7 @@ table.grx tr.me td:not(.gw):not(.gd):not(.gl):not(.pr):not(.x){background:color-
       <div class="box"><h3 id="hPK">Tria el teu equip</h3><div class="pick" id="pick"></div><button class="btn chl" id="chL"></button></div>
       <div class="box about"><h3 id="abH"></h3><p class="note" id="abT"></p></div>
     </section>
-    <section id="vS" hidden><h2 class="dh" id="dhS">Estadístiques</h2><div class="sgrid" id="sgrid"></div></section>
+    <section id="vS" hidden><h2 class="dh" id="dhS">Estadístiques</h2><div class="sidx" id="sidx"></div><div class="sgrid" id="sgrid"></div></section>
   </main>
   <div class="dock"><div>
     <div class="me-strip" id="mes"></div>
@@ -530,7 +540,7 @@ function applyLang(){const l=LNG(),q=s=>document.querySelector(s),qa=s=>[...docu
   for(const id of['fill','rnd','clr','undo'])$(id).textContent=t(id);$('nextJ').textContent=t('next');q('#vJ .note').textContent=t('note1');
   const sg=qa('#vT .seg');sg[0].setAttribute('aria-label',t('seg1'));sg[1].setAttribute('aria-label',t('seg2'));for(const id of['tM','tR','tF','sG','sH','sA'])$(id).textContent=t(id);
   const th=qa('#vT thead th');t('th').forEach((x,i)=>th[i+(i?3:2)].textContent=x);th[3].textContent=t('fH');q('#vT .note').textContent=LG==='L1'?t('tbL1'):GRP?t('tbF'):t('note2');
-  $('rvH').textContent=t('rvBox');$('rvE').textContent=t('rvEdit');$('hOP').textContent=t('onPot');$('dhJ').textContent=t('nJ');$('dhT').textContent=t('nT');$('dhE').textContent=t('nE');$('dhS').textContent=t('s_H');$('abH').textContent=t('abH');$('abT').textContent=t('abT');$('hNX').textContent=t('nxT');$('hPK').textContent=t('pickT');$('dist').setAttribute('aria-label',t('distA'));$('dtap').textContent=t('dtap');
+  $('rvH').textContent=t('rvBox');$('rvE').textContent=t('rvEdit');$('hOP').textContent=t('onPot');$('dhJ').textContent=t('nJ');$('dhT').textContent=t('nT');$('dhE').textContent=t('nE');$('dhS').textContent=t('s_H');document.querySelectorAll('#dnav [data-go]').forEach(b=>{const k={vJ:'nJ',vT:'nT',vE:'nE',vS:'s_H'}[b.dataset.go];if(k)b.textContent=t(k)});$('abH').textContent=t('abH');$('abT').textContent=t('abT');$('hNX').textContent=t('nxT');$('hPK').textContent=t('pickT');$('dist').setAttribute('aria-label',t('distA'));$('dtap').textContent=t('dtap');
   q('nav.tabs').setAttribute('aria-label',t('nav'));for(const id of['nJ','nT','nE'])$(id).lastChild.textContent=t(id);$('onbT').textContent=t('onbT');q('#onbS2 p').textContent=t('onbP');$('onbB').textContent=t('back');$('chL').textContent=t('chL');$('dtL').textContent='🏆 '+t('chL');$('dtT').textContent='⭐ '+t('chT');$('dtR').textContent='⚔️ '+t('rvEdit');
   const tl=TL[S.st];$('lng').hidden=!S.picked||!tl;if(tl)$('lng').innerHTML=[tl,'es'].map(x=>`<button data-l="${x}" aria-pressed="${l===x}">${x.toUpperCase()}</button>`).join('')}
 
@@ -874,7 +884,16 @@ $('onbR').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!
 $('onbRD').onclick=()=>{$('onb').hidden=true;$('onbS3').hidden=true;changed();if(rvFirst){show('J');toast(t('welcome',sh(S.st),S.j))}else show('E')};
 $('rvE').onclick=()=>openRv(false);
 }
+
+/* desktop section nav */
+(()=>{const $=id=>document.getElementById(id),DK=matchMedia('(min-width:1100px)');const nv=$('dnav');nv.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='top'){window.scrollTo({top:0,behavior:'smooth'});return}const el=$(g);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+ const mark=()=>{if(!DK.matches)return;const y=nv.getBoundingClientRect().bottom+60;const ids=['vJ','vT','vE','vS'].filter(id=>$(id)&&!$(id).hidden);const tp=ids.map(id=>$(id).getBoundingClientRect().top);
+  let best=-1e9;tp.forEach(v=>{if(v<=y&&v>best)best=v});if(best===-1e9)best=Math.min(...tp);
+  nv.querySelectorAll('[data-go]').forEach(b=>{const k=ids.indexOf(b.dataset.go);b.classList.toggle('on',k>=0&&Math.abs(tp[k]-best)<6)})};
+ addEventListener('scroll',mark,{passive:true});mark();
+ const g=$('sgrid'),ix=$('sidx');const bi=()=>{const bx=[...g.children].filter(x=>x.querySelector('h3'));ix.innerHTML=bx.map((x,i)=>'<button data-si="'+i+'">'+x.querySelector('h3').textContent.replace(/[<&]/g,'')+'</button>').join('');ix._bx=bx};
+ new MutationObserver(bi).observe(g,{childList:true});bi();ix.addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(b&&ix._bx[+b.dataset.si])ix._bx[+b.dataset.si].scrollIntoView({behavior:'smooth',block:'start'})})})();
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=202612112347'))</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=202612112356'))</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b764ba1bb1ce48a78d563d6af3c8e80d"}'></script>
 </body></html>
