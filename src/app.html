@@ -731,7 +731,7 @@ function teamBox(){const c=S.st,real=table(false),me=real.find(r=>r.c===c),R=SR(
   const rks=[[t('x_rGA'),me.ga,rkOf(r=>r.ga,0)],[t('x_rGF'),me.gf,rkOf(r=>r.gf,1)],[t('x_rD'),me.d,rkOf(r=>r.d,1)],[t('x_rL'),me.l,rkOf(r=>r.l,0)]];
   const rk=`<div class="xr">${rks.map(([n,v,r])=>`<div><div class="xrl"><span>${n}: <b>${v}</b></span><b>${t('x_of',ord(r),N)}</b></div><div class="b2"><i style="width:${Math.round((N+1-r)/N*100)}%;background:var(--one)"></i></div></div>`).join('')}</div>`;
   const W=R.filter(x=>rsl(x)==='w').sort((a,b)=>(b.f-b.a)-(a.f-a.a));
-  const rs=`<p class="note">${t('x_wdl',me.w,me.d,me.l)}${W[0]?' · '+t('x_best',W[0].f+'-'+W[0].a,sh(W[0].o)):''}</p><div class="xrs">${R.slice().reverse().map(x=>`<div><span class="j">J${x.j}</span>${tnm(x.o)}<small>${x.h?t('nxH'):t('nxA')}</small><b class="num">${x.f}-${x.a}</b><span class="rx"><i class="f${rsl(x)}"></i></span></div>`).join('')}</div>`;
+  const rs=`<p class="note">${t('x_wdl',me.w,me.d,me.l)}${W[0]?' · '+t('x_best',W[0].f+'-'+W[0].a,sh(W[0].o)):''}</p><div class="xrs">${R.slice().reverse().map(x=>`<div><span class="j">J${x.j}</span>${tnm(x.o)}<small>${x.h?'🏠 '+t('nxH'):'✈️ '+t('nxA')}</small><b class="num">${x.f}-${x.a}</b><span class="rx"><i class="f${rsl(x)}"></i></span></div>`).join('')}</div>`;
   return sbox('sTM',t('x_T',nm(c)),'',`<div class="xg3"><div>${tiles}<h4>${t('x_haT')}</h4>${ha}</div><div><h4>${t('x_rkT')}</h4>${rk}</div><div><h4>${t('x_rsT')}</h4>${rs}</div></div>`,'wide')}
 function scorerBox(){if(LG!=='L2')return '';const c=S.st,G={},F=[0,0,0,0,0,0],A=[0,0,0,0,0,0],bin=mn=>Math.min(5,Math.floor((Math.max(1,mn)-1)/15));let pens=0,ogs=0,gf=0;
   for(const k2 in GLD){const[h,a]=k2.split('-');if(h!==c&&a!==c)continue;const sd=h===c?'h':'a';for(const[mn,s2,p,ty]of GLD[k2]){if(s2===sd){gf++;F[bin(mn)]++;if(ty==='pp')ogs++;else if(p){G[p]=(G[p]||0)+1;if(ty==='p')pens++}}else A[bin(mn)]++}}
@@ -836,7 +836,7 @@ function renderE(){{const g=S.bgc||'#000000';$('bgH').textContent=t('bgH');$('bg
   
   const L=FX.filter(x=>x[1]===S.st||x[2]===S.st).slice(0,6);
   const RV=riv();$('nx').innerHTML=L.map(x=>{const h=x[1]===S.st,o=h?x[2]:x[1],g=S.P[k(x)],my=g?(h?g:[g[1],g[0]]):null,res=my?(my[0]>my[1]?'W':my[0]<my[1]?'L':'D'):'N',{p}=pm(x[1],x[2]),pw=h?p[0]:p[2];
-    return `<div class="nx"><span class="j">J${x[0]}</span>${shirt(o)}<span>${sh(o)}${RV.has(o)?'<span class="swd">⚔️</span>':''}</span><span class="rx" aria-hidden="true">${form(o).map(x=>`<i class="f${x}"></i>`).join('')}</span><small class="ha">${h?t('nxH'):t('nxA')}</small><span class="r ${res} num">${my?my[0]+'-'+my[1]:'?'}</span></div>`}).join('');
+    return `<div class="nx"><span class="j">J${x[0]}</span>${shirt(o)}<span>${sh(o)}${RV.has(o)?'<span class="swd">⚔️</span>':''}</span><span class="rx" aria-hidden="true">${form(o).map(x=>`<i class="f${x}"></i>`).join('')}</span><small class="ha">${h?'🏠 '+t('nxH'):'✈️ '+t('nxA')}</small><span class="r ${res} num">${my?my[0]+'-'+my[1]:'?'}</span></div>`}).join('');
   $('pick').innerHTML=C.slice().sort((a,b)=>sh(a).localeCompare(sh(b))).map(c=>`<button data-c="${c}" aria-pressed="${c===S.st}">${shirt(c)}${sh(c)}</button>`).join('')}
 function show(t){S.tab=t;for(const[id,v]of[['nJ','J'],['nT','T'],['nE','E'],['nS','S']])$(id).setAttribute('aria-current',v===t);
   const dk=DESK.matches;$('vJ').hidden=!dk&&t!=='J';$('vT').hidden=!dk&&t!=='T';$('vE').hidden=!dk&&t!=='E';$('vS').hidden=!dk&&t!=='S';if(!dk&&t!=='S')$('sgrid').innerHTML='';$('strip').hidden=!dk&&t!=='J';render();save();if(!dk)window.scrollTo(0,0)}
