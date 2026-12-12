@@ -315,8 +315,8 @@ table.grx td.pr{color:#7fb4ff;font-style:italic}table.grx tr.me th,table.grx th.
 .tie{border:1px solid var(--line);border-radius:12px;overflow:hidden}.tie h5{margin:0;padding:7px 10px;font:700 12.5px Barlow,sans-serif;color:var(--mute);background:var(--soft)}
 .tie .note{padding:12px 10px}
 .tie button{display:flex;align-items:center;gap:8px;width:100%;border:0;border-top:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 10px;min-height:46px;cursor:pointer;font:600 14px Barlow,sans-serif;text-align:left}
-.tie button b{margin-left:auto;font:800 17px "Barlow Condensed",sans-serif;color:var(--mute)}
-.tie button[aria-pressed=true]{background:color-mix(in srgb,#12b76a 22%,var(--card))}.tie button[aria-pressed=true] b{color:#12b76a}
+.tie button>b{margin-left:auto;flex:0 0 auto;font:800 17px "Barlow Condensed",sans-serif;color:var(--mute)}
+.tie button[aria-pressed=true]{background:color-mix(in srgb,#12b76a 22%,var(--card))}.tie button[aria-pressed=true]>b{color:#12b76a}
 .champ{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:18px;border-radius:12px;background:color-mix(in srgb,#12b76a 18%,var(--card))}
 .champ svg{width:52px;height:52px}.champ b{font:800 20px "Barlow Condensed",sans-serif}.champ small{color:var(--mute)}
 .xcv{margin-bottom:8px;max-width:260px}
@@ -378,6 +378,8 @@ table.grx tr.me td:not(.gw):not(.gd):not(.gl):not(.pr):not(.x){background:color-
 .strip .chip,.chip{background:#fff;color:#0b1730}.chip .cp{background:rgba(11,23,48,.18)}.chip[aria-current=true]{background:#fff;color:#0b1730;box-shadow:0 0 0 3px var(--vd);transform:scale(1.06)}.chip.done{box-shadow:inset 0 -4px 0 var(--go)}.chip.done[aria-current=true]{box-shadow:inset 0 -4px 0 var(--go),0 0 0 3px var(--vd)}.chip.ended{background:#d0102a;color:#fff}.chip.ended[aria-current=true]{background:#d0102a;color:#fff}
 .chip.live,.chip.live[aria-current=true]{background:#ffb3ba;color:#5a0c14}.chip.live .cp{background:rgba(90,12,20,.2)}
 .chip{position:relative}.chip .ball{position:absolute;top:-6px;right:-5px;font-size:15px;line-height:1;font-style:normal;animation:ballspin 1.6s linear infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}@keyframes ballspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.chip .ball{animation:none}}
+.tie .stn{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto}.tie .stn b{font:600 14px Barlow,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tie .stn svg{flex:0 0 auto;width:26px;height:26px}
+@media (max-width:760px){.bk2{grid-template-columns:1fr;gap:12px}.champ{padding:14px}}
 </style>
 </head>
 <body>
