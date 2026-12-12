@@ -20,7 +20,7 @@ head=f'''<meta name="description" content="{desc}">
 <link rel="icon" href="favicon.ico" sizes="32x32"><link rel="icon" type="image/png" href="icons/favicon-48.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="¿Y si...?">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="I si...?">
 <meta property="og:type" content="website"><meta property="og:title" content="¿Y si...?">
 <meta property="og:description" content="Pronostica las jornadas que faltan y mira dónde acaba tu equipo.">
 <meta property="og:image" content="{BASE}og-image.jpg">{f'<meta property="og:url" content="{BASE}">' if BASE else ''}<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -49,7 +49,7 @@ self.addEventListener('fetch',e=>{{const r=e.request;if(r.method!=='GET'||new UR
 """)
 open(OUT+'manifest.webmanifest','w',encoding='utf-8').write('''{
   "name": "¿Y si...?",
-  "short_name": "¿Y si...?",
+  "short_name": "I si...?",
   "description": "Pronostica las jornadas que faltan y mira dónde acaba tu equipo.",
   "start_url": "./",
   "scope": "./",
