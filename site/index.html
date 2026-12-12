@@ -1006,16 +1006,16 @@ $('rvE').onclick=()=>openRv(false);
    if(bar%2===1)ooh(u-3*beat);next=u;bar++}timers.push(setTimeout(sched,200))};
  const start=()=>{if(started||!on)return;started=true;try{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(x){}ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);NB=noiseBuf();
    const go=()=>{master.gain.setTargetAtTime(.55,ac.currentTime,.6);crowd();next=ac.currentTime+.3;sched()};
-   if(ac.state==='suspended')ac.resume().then(go,()=>{started=false});else go()}catch(e){started=false}};
+   let gone=false;const go1=()=>{if(!gone){gone=true;go()}};if(ac.state==='running')go1();else{ac.addEventListener('statechange',()=>{if(ac.state==='running')go1()});ac.resume().catch(()=>{})}}catch(e){started=false}};
  const stop=()=>{if(stopped)return;stopped=true;timers.forEach(clearTimeout);if(ac&&master){master.gain.setTargetAtTime(0,ac.currentTime,.7);setTimeout(()=>ac.close().catch(()=>{}),3500)}btn.remove();
   ['pointerdown','touchend','keydown','click'].forEach(e=>removeEventListener(e,gest,true))};
- const gest=()=>{if(!started&&on)start()};
+ const gest=()=>{if(!on||stopped)return;if(!started)start();else if(ac&&ac.state!=='running')ac.resume().catch(()=>{})};window.__snd=()=>({st:ac&&ac.state,started,stopped,on});
  ['pointerdown','touchend','keydown','click'].forEach(e=>addEventListener(e,gest,true));
  btn.addEventListener('click',e=>{e.stopPropagation();on=!on;try{localStorage.setItem('ysi-snd',on?'1':'0')}catch(x){}paint();
   if(on){if(!started)start();else if(master)master.gain.setTargetAtTime(.55,ac.currentTime,.3)}else if(master)master.gain.setTargetAtTime(0,ac.currentTime,.2)});
  btn.addEventListener('pointerdown',e=>e.stopPropagation());
  start();
- const chk=()=>{if(!vis())stop()};const mo=new MutationObserver(chk);mo.observe(document.body,{childList:true});if(sp)mo.observe(sp,{attributes:true,attributeFilter:['class']});if(onb)mo.observe(onb,{attributes:true,attributeFilter:['hidden']});
+ let stT=null;const chk=()=>{if(vis()){clearTimeout(stT);stT=null}else if(!stT)stT=setTimeout(()=>{if(!vis())stop()},9000)};const mo=new MutationObserver(chk);mo.observe(document.body,{childList:true});if(sp)mo.observe(sp,{attributes:true,attributeFilter:['class']});if(onb)mo.observe(onb,{attributes:true,attributeFilter:['hidden']});
  setTimeout(stop,90000)})();
 /* desktop section nav */
 (()=>{const $=id=>document.getElementById(id),DK=matchMedia('(min-width:1100px)');const nv=$('dnav');nv.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='top'){window.scrollTo({top:0,behavior:'smooth'});return}const el=$(g);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
@@ -1026,6 +1026,6 @@ $('rvE').onclick=()=>openRv(false);
  const g=$('sgrid'),ix=$('sidx');const bi=()=>{const bx=[...g.children].filter(x=>x.querySelector('h3'));ix.innerHTML=bx.map((x,i)=>'<button data-si="'+i+'">'+x.querySelector('h3').textContent.replace(/[<&]/g,'')+'</button>').join('');ix._bx=bx};
  new MutationObserver(bi).observe(g,{childList:true});bi();ix.addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(b&&ix._bx[+b.dataset.si])ix._bx[+b.dataset.si].scrollIntoView({behavior:'smooth',block:'start'})})})();
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=202612121131'))</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=202612121133'))</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b764ba1bb1ce48a78d563d6af3c8e80d"}'></script>
 </body></html>
