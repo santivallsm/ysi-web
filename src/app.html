@@ -886,7 +886,7 @@ $('rvE').onclick=()=>openRv(false);
   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;const g=ac.createGain();g.gain.value=.0;
   const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.13;lg.gain.value=.12;lfo.connect(lg);lg.connect(g.gain);
   s.connect(bp);bp.connect(lp);lp.connect(g);g.connect(master);s.start();lfo.start();g.gain.setTargetAtTime(.42,ac.currentTime,1.2);
-  const r=ac.createBufferSource();r.buffer=NB;r.loop=true;r.playbackRate.value=.5;const rl=ac.createBiquadFilter();rl.type='lowpass';rl.frequency.value=260;const rg=ac.createGain();rg.gain.value=.5;r.connect(rl);rl.connect(rg);rg.connect(master);r.start()};
+  const r=ac.createBufferSource();r.buffer=NB;r.loop=true;r.playbackRate.value=.5;const rl=ac.createBiquadFilter();rl.type='lowpass';rl.frequency.value=260;const rg=ac.createGain();rg.gain.value=.35;r.connect(rl);rl.connect(rg);rg.connect(master);r.start()};
  const kick=t=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.22);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.95,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5)};
  const clap=t=>{for(let k=0;k<4;k++){const s=ac.createBufferSource();s.buffer=NB;const hp=ac.createBiquadFilter();hp.type='bandpass';hp.frequency.value=1300+Math.random()*900;hp.Q.value=.9;
@@ -895,11 +895,30 @@ $('rvE').onclick=()=>openRv(false);
  const ooh=t=>{const g=ac.createGain(),f=ac.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(800,t+1.6);f.Q.value=2.5;
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.7);g.gain.linearRampToValueAtTime(0,t+2.6);f.connect(g);g.connect(master);
   [196,198.5,247,293.7,294.9].forEach(fr=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(fr,t);o.frequency.linearRampToValueAtTime(fr*1.06,t+1.4);o.connect(f);o.start(t);o.stop(t+2.7)})};
+ const VW={a:[760,1150,2400],e:[470,1900,2550],o:[520,880,2400]};
+ const mf=m=>440*Math.pow(2,(m-69)/12);
+ const PA=[['a',.5,62],['le',1,66],['a',.5,69],['le',1,66],['a',.5,67],['le',.5,66],['a',.5,64],['le',2.5,62],[null,1]];
+ const PB=[['a',.5,64],['le',1,67],['a',.5,71],['le',1,69],['a',.5,67],['le',.5,66],['a',.5,64],['le',1.5,64],['o',1,62],[null,1]];
+ const sing=(t0,ph,bt,vol)=>{const out=ac.createGain();out.gain.value=vol;out.connect(master);
+  const fs=VW.a.map((f,k)=>{const b=ac.createBiquadFilter();b.type='bandpass';b.Q.value=[5,8,9][k];b.frequency.value=f;const g=ac.createGain();g.gain.value=[1,.55,.25][k];b.connect(g);g.connect(out);return b});
+  const env=ac.createGain();env.gain.value=0;fs.forEach(b=>env.connect(b));const bd=ac.createBiquadFilter();bd.type='lowpass';bd.frequency.value=420;const bg=ac.createGain();bg.gain.value=.6;env.connect(bd);bd.connect(bg);bg.connect(out);
+  let t=t0;const ev=[];ph.forEach(([s,d,m])=>{ev.push([t,s,d*bt,m]);t+=d*bt});const end=t;
+  ev.forEach(([tt,s,d,m])=>{if(!s){env.gain.setTargetAtTime(0,tt,.05);return}const v=VW[s==='le'?'e':s];
+   if(s==='le'){env.gain.setTargetAtTime(.25,tt,.012);fs[0].frequency.setTargetAtTime(330,tt,.01)}
+   env.gain.setTargetAtTime(1,tt+.04,.03);env.gain.setTargetAtTime(.85,tt+.12,.2);env.gain.setTargetAtTime(.0,tt+d-.06,.04);
+   fs.forEach((b,k)=>b.frequency.setTargetAtTime(v[k],tt+(s==='le'?.045:0),.025))});
+  const nv=10;for(let i=0;i<nv;i++){const o=ac.createOscillator();o.type='sawtooth';const oct=i<7?-12:0,det=(Math.random()-.5)*36,jit=Math.random()*.05;
+   ev.forEach(([tt,s,d,m])=>{if(m)o.frequency.setTargetAtTime(mf(m+oct)*Math.pow(2,det/1200),tt+jit,.03)});
+   const vib=ac.createOscillator(),vg=ac.createGain();vib.frequency.value=4.5+Math.random()*2;vg.gain.value=2+Math.random()*3;vib.connect(vg);vg.connect(o.frequency);
+   const g=ac.createGain();g.gain.value=1/nv;o.connect(g);g.connect(env);o.start(t0-.05);vib.start(t0-.05);o.stop(end+.2);vib.stop(end+.2)}
+  const s=ac.createBufferSource();s.buffer=NB;const hp=ac.createBiquadFilter();hp.type='bandpass';hp.frequency.value=1800;hp.Q.value=1;const ng=ac.createGain();ng.gain.value=.25;s.connect(hp);hp.connect(ng);ng.connect(env);s.start(t0,0,end-t0+.1);
+  return end};
  const beat=60/104;let next=0,bar=0;
- const sched=()=>{if(stopped)return;while(next<ac.currentTime+.6){const t=next;
-   /* dum . dum . dum-dum-dum . | claps on the off-beats */
-   [0,1,2,2.5,3].forEach(x=>kick(t+x*beat));[.5,1.5,3.5].forEach(x=>clap(t+x*beat));if(bar%4===3)ooh(t+beat);
-   next+=4*beat;bar++}timers.push(setTimeout(sched,200))};
+ const sched=()=>{if(stopped)return;while(next<ac.currentTime+1){const t=next;
+   /* 4 bars of 'a-le a-le' chant over the bombo, then a 2-bar drum and clap break */
+   for(let k=0;k<16;k++)kick(t+k*beat);sing(t,PA,beat,.85);sing(t+8*beat,PB,beat,.85);[3,7,11,15].forEach(x=>clap(t+(x+.5)*beat));let u=t+16*beat;
+   for(let b=0;b<2;b++){[0,1,2,2.5,3].forEach(x=>kick(u+x*beat));[.5,1.5,3.5].forEach(x=>clap(u+x*beat));u+=4*beat}
+   if(bar%2===1)ooh(u-3*beat);next=u;bar++}timers.push(setTimeout(sched,200))};
  const start=()=>{if(started||!on)return;started=true;try{ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);NB=noiseBuf();
    const go=()=>{master.gain.setTargetAtTime(.55,ac.currentTime,.6);crowd();next=ac.currentTime+.3;sched()};
    if(ac.state==='suspended')ac.resume().then(go,()=>{started=false});else go()}catch(e){started=false}};
