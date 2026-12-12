@@ -54,16 +54,24 @@ for lg in DATA:
     T = DATA[lg]['T']; d = {}
     for v in fx.values():
         if v[0] != lg: continue
-        if v[2] != v[3] and (v[2], v[3]) in pr: d[f'{v[2]}-{v[3]}'] = v[1]; continue
+        if v[2] != v[3]:
+            if (v[2], v[3]) in pr: d[f'{v[2]}-{v[3]}'] = v[1]
+            continue  # a direct row never goes through the slug guess
         # older cache rows hold the home id twice: take the away team from the url slug
         slug = re.sub(r'-(primera|segunda)-rfef-g\d+-\d+$', '', v[4].rsplit('/', 1)[1]); aw = slug.split('-vs-')[-1].replace('-', ' ')
         cand = [p[1] for p in pr if p[0] == v[2]]
         if not cand: continue
         best = max(cand, key=lambda c: max(difflib.SequenceMatcher(None, norm(aw), norm(T[c][0])).ratio(), difflib.SequenceMatcher(None, norm(aw), norm(T[c][1])).ratio()))
-        d[f'{v[2]}-{best}'] = v[1]
+        d.setdefault(f'{v[2]}-{best}', v[1])
     miss = [p for p in pr if f'{p[0]}-{p[1]}' not in d]
     print(lg, len(d), 'of', len(pr), 'missing', len(miss))
-    if not miss: RDX[lg] = d
+    if not miss:
+        seen = {}
+        for kk, r in d.items():
+            for t in kk.split('-'): seen[(r, t)] = seen.get((r, t), 0) + 1
+        bad = [x for x, n in seen.items() if n > 1]
+        if bad: print(lg, 'NOT written: a team plays twice in one round', bad[:5])
+        else: RDX[lg] = d
 json.dump(ids, open(idsf, 'w'))
 blk = '/*RDX*/const RDX=' + json.dumps(RDX, separators=(',', ':')) + ';/*RDX*/'
 if '/*RDX*/' in s:
