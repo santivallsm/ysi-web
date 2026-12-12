@@ -251,7 +251,8 @@ table.hm th.zup{box-shadow:inset 0 -3px 0 var(--up)}table.hm th.zpo{box-shadow:i
 .br.sm{grid-template-columns:50px 1fr}
 .b2{position:relative;height:16px;background:var(--soft);border-radius:4px;overflow:hidden}
 .b2 i{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0}
-.b2 span{position:relative;padding-left:6px;font:700 11.5px/16px Barlow,sans-serif;color:var(--ink);text-shadow:0 0 3px var(--card)}
+.b2 span{position:relative;padding-left:6px;font:700 11.5px/16px Barlow,sans-serif;color:#fff;text-shadow:0 0 3px rgba(0,0,0,.85),0 0 1px #000}
+.b2:has(i[style*='#f4c21a']) span,.b2:has(i[style*='#ffc21a']) span{color:#111;text-shadow:0 0 3px rgba(255,255,255,.7)}
 .bars .br:has(.b2:only-of-type),.br.one{grid-template-columns:150px 1fr}
 .bleg{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--mute)}
 .bleg span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:6px;vertical-align:-2px}
@@ -371,6 +372,8 @@ table.grx tr.me td:not(.gw):not(.gd):not(.gl):not(.pr):not(.x){background:color-
  #vS .sgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}#vS .sgrid>*{min-width:0;overflow-x:auto}
  #vS .sidx{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}#vS .sidx>*{flex:none}}
 .xg3>div{min-width:0}
+.pb button.b2{position:static;height:auto;overflow:visible}.pb button.b2 span{position:static;padding:0;font:700 14px/1 Barlow,sans-serif;color:inherit;text-shadow:none}
+@media(max-width:1099px){.pb button.b2 span{font-size:13px}}
 </style>
 </head>
 <body>
