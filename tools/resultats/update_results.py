@@ -3,6 +3,7 @@ and write them into the app as `const FINS={...}` (between /*FINS*/ markers).
 Usage: python3 update_results.py <app.html> [state.json]
 Honours futboltotal's 5 s crawl-delay. Matches not yet in FINS are only added when status is FT/AET/PEN."""
 import re, json, sys, time, subprocess, unicodedata, difflib, html as H, os, urllib.request
+from datetime import datetime
 
 APP = sys.argv[1]
 STATE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ft-ids.json')
@@ -17,6 +18,8 @@ out = subprocess.run(['node', '-e', js + '\nprocess.stdout.write(JSON.stringify(
 DATA = json.loads(out)
 
 m0 = re.search(r'/\*FINS\*/const FINS=(\{.*?\});/\*FINS\*/', s, flags=re.S)
+k0 = re.search(r'/\*KO\*/const KO=(\{.*?\});/\*KO\*/', s, flags=re.S)
+KO = json.loads(k0.group(1)) if k0 else {}
 FINS = json.loads(m0.group(1)) if m0 else {}
 ids = json.load(open(STATE)) if os.path.exists(STATE) else {}
 
@@ -37,8 +40,21 @@ def get(u):
     except Exception as e:
         print('fetch failed', u, e, file=sys.stderr); return ''
 
+def ld_starts(page):
+    """url -> kickoff (unix seconds) from the page's schema.org SportsEvent blocks."""
+    out = {}
+    for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, flags=re.S):
+        try: d = json.loads(b)
+        except Exception: continue
+        for e in (d if isinstance(d, list) else d.get('@graph', [d]) if isinstance(d, dict) else []):
+            if isinstance(e, dict) and e.get('@type') == 'SportsEvent' and e.get('url') and e.get('startDate'):
+                try: out[e['url']] = int(datetime.fromisoformat(e['startDate']).timestamp())
+                except Exception: pass
+    return out
+
 def parse(page):
     res = []
+    ko = ld_starts(page)
     for m in re.finditer(r'<a\s[^>]*href="https://futboltotal\.futbol/partido/([^"]*?)-(\d+)"[^>]*>', page):
         st = re.search(r'data-status="([A-Z0-9]+)"', m.group(0))
         if not st: continue
@@ -47,7 +63,15 @@ def parse(page):
         hn = re.search(r'home-name">([^<]+)<', body); an = re.search(r'away-name">([^<]+)<', body)
         alts = list(dict.fromkeys(re.findall(r'alt="(?:Escudo de )?([^"]+)"', body)))
         sc = re.findall(r'score"><span[^>]*>(\d+)<', body)
-        res.append(dict(st=st.group(1), hid=tids[0] if tids else None, aid=tids[1] if len(tids) > 1 else None,
+        href = re.search(r'href="([^"]+)"', m.group(0)).group(1)
+        kt = ko.get(href)
+        if not kt:  # no schema.org time: page date header + card time, which the site prints in UTC-6
+            dh = re.findall(r'<time datetime="(\d{4}-\d{2}-\d{2})"', page[max(0, m.start() - 20000):m.start()])
+            tm = re.search(r'(?:mobile|desktop)-time">\s*(\d{1,2}):(\d{2})\s*<', body)
+            if dh and tm:
+                try: kt = int(datetime.fromisoformat(f'{dh[-1]}T{int(tm.group(1)):02d}:{tm.group(2)}:00-06:00').timestamp())
+                except Exception: kt = None
+        res.append(dict(ko=kt, st=st.group(1), hid=tids[0] if tids else None, aid=tids[1] if len(tids) > 1 else None,
                         hn=H.unescape((hn.group(1) if hn else (alts[0] if alts else '')).strip()),
                         an=H.unescape((an.group(1) if an else (alts[1] if len(alts) > 1 else '')).strip()),
                         hg=int(sc[0]) if len(sc) >= 2 else None, ag=int(sc[1]) if len(sc) >= 2 else None))
@@ -75,18 +99,26 @@ FT = {'FT', 'AET', 'PEN'}
 added = 0
 for lg, d in DATA.items():
     fx = d['FX']; T = d['T']; n = len(T)
+    fin = FINS.setdefault(lg, {}); kol = KO.setdefault(lg, {})
     cnt = {}
-    for r, h, a in fx: cnt[r] = cnt.get(r, 0) + 1
+    for r, h, a in fx:
+        if f'{h}-{a}' not in fin: cnt[r] = cnt.get(r, 0) + 1
     rounds = []
-    for r in sorted(cnt):
+    ks = sorted(cnt)
+    for i, r in enumerate(ks):
         rounds.append(r)
-        if cnt[r] >= n // 2: break
-    fin = FINS.setdefault(lg, {})
+        if cnt[r] >= n // 2:
+            if i + 1 < len(ks): rounds.append(ks[i + 1])  # also the round after, for its kickoff times
+            break
     for r in rounds:
         pend = [(h, a) for rr, h, a in fx if rr == r and f'{h}-{a}' not in fin]
         if not pend: continue
         page = get(url(lg, r))
+        pairs = {(h, a) for rr, h, a in fx if rr == r}; rteams = {x for p in pairs for x in p}
         for m in parse(page):
+            if m['ko']:
+                h = code_for(lg, m['hid'], m['hn'], rteams, T); a = code_for(lg, m['aid'], m['an'], rteams, T)
+                if (h, a) in pairs: kol[f'{h}-{a}'] = m['ko']
             if m['st'] not in FT or m['hg'] is None: continue
             teams = {x for p in pend for x in p}
             h = code_for(lg, m['hid'], m['hn'], teams, T); a = code_for(lg, m['aid'], m['an'], teams, T)
@@ -94,10 +126,14 @@ for lg, d in DATA.items():
                 fin[f'{h}-{a}'] = [m['hg'], m['ag']]; added += 1
                 print(lg, f'J{r}', h, a, m['hg'], m['ag'])
 
+kblk = '/*KO*/const KO=' + json.dumps(KO, separators=(',', ':'), ensure_ascii=False) + ';/*KO*/'
+if k0: s = s[:k0.start()] + kblk + s[k0.end():]
+elif m0: s = s[:m0.start()] + kblk + '\n' + s[m0.start():]
 blk = '/*FINS*/const FINS=' + json.dumps(FINS, separators=(',', ':'), ensure_ascii=False) + ';/*FINS*/'
+m0 = re.search(r'/\*FINS\*/const FINS=(\{.*?\});/\*FINS\*/', s, flags=re.S)
 if m0: s = s[:m0.start()] + blk + s[m0.end():]
 else:
     j = s.find('\nconst LG=DATA[LG0]'); s = s[:j + 1] + blk + '\n' + s[j + 1:]
 open(APP, 'w', encoding='utf-8').write(s)
 json.dump(ids, open(STATE, 'w'), indent=1, ensure_ascii=False)
-print('added', added)
+print('added', added, '· kickoffs', sum(len(v) for v in KO.values()))
