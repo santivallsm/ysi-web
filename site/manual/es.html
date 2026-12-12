@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1730"><title>Manual de uso · ¿Y si...?</title><link rel="icon" href="../favicon.ico"><style>@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(../fonts/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@page{size:A4;margin:14mm 14mm 16mm}
+:root{--navy:#0b1730;--blue:#1f4fb8;--yel:#ffd100;--grn:#2e8b3e;--red:#d9263a;--pink:#ffb3ba;--soft:#f2f4f8;--ink:#1b2236;--mute:#5b6478}
+*{box-sizing:border-box}body{margin:0;font:500 10.6pt/1.45 Barlow,sans-serif;color:var(--ink)}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;margin:0}
+h2{font-size:24pt;color:var(--navy);display:flex;align-items:center;gap:10px;margin:0 0 8px}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--yel);color:var(--navy);font-size:18pt}
+h3{font-size:14pt;color:var(--blue);margin:12px 0 4px}
+p{margin:4px 0 8px}ul,ol{margin:4px 0 8px;padding-left:18px}li{margin:2px 0}
+.sec{break-before:page}
+.cover{height:265mm;border-radius:18px;background:linear-gradient(160deg,#1f4fb8,#0b1730 70%);color:#fff;padding:22mm 16mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cover .t{font:800 64pt/1 'Barlow Condensed',sans-serif;color:var(--yel)}
+.cover .s{font:700 17pt/1.25 Barlow,sans-serif;margin-top:6mm;max-width:82mm}
+.cover .u{margin-top:auto;font:700 12pt Barlow;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:12px;display:inline-block;align-self:flex-start}
+.cover img{position:absolute;right:12mm;top:78mm;width:64mm;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:rotate(4deg)}
+.cover .lg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8mm;max-width:80mm}.cover .lg span{background:var(--yel);color:var(--navy);font:800 10pt Barlow;padding:4px 10px;border-radius:99px}
+.row{display:grid;grid-template-columns:1fr 58mm;gap:7mm;align-items:start;break-inside:avoid}
+.row.l{grid-template-columns:58mm 1fr}
+.shot{width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(11,23,48,.25);display:block}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;break-inside:avoid}.three figure{margin:0;text-align:center}.three .shot{max-height:80mm;width:auto;max-width:100%;margin:0 auto}.three figcaption{font:700 9.5pt Barlow;color:var(--mute);text-align:center;margin-top:4px}
+.box{background:var(--soft);border-radius:12px;padding:9px 13px;margin:8px 0;break-inside:avoid}
+.tip{background:#fffbe6;border-left:5px solid var(--yel)}
+.warn{background:#fff0f1;border-left:5px solid var(--red)}
+.ok{background:#ecf8ee;border-left:5px solid var(--grn)}
+.chip{display:inline-block;padding:1px 8px;border-radius:7px;font:800 9.5pt Barlow;border:1px solid #ccd}
+.c-w{background:#fff}.c-p{background:var(--pink)}.c-r{background:var(--red);color:#fff;border-color:var(--red)}
+.k{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font:800 9.5pt Barlow;margin-right:5px;vertical-align:1px}
+.btn{display:inline-block;padding:1px 9px;border-radius:8px;background:var(--grn);color:#fff;font:800 9.5pt Barlow}.btn.g{background:#2a2f3d}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;break-inside:avoid}td,th{padding:6px 9px;border-bottom:1px solid #e1e5ee;text-align:left}th{background:var(--navy);color:#fff;font:800 10pt Barlow}td.p{font:800 12pt 'Barlow Condensed';color:var(--blue);text-align:center;width:28mm}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.faq h3{font-size:12.5pt;color:var(--navy);margin-top:10px}
+.wide{width:100%;border-radius:10px;box-shadow:0 4px 16px rgba(11,23,48,.25);margin:6px 0}
+.small{font-size:9.5pt;color:var(--mute)}
+
+html{background:#e9edf4}body{max-width:820px;margin:0 auto;background:#fff;padding:0 18px 40px;font-size:16px}
+.mbar{position:sticky;top:0;z-index:9;display:flex;gap:10px;justify-content:space-between;align-items:center;margin:0 -18px 14px;padding:10px 14px calc(10px);padding-top:max(10px,env(safe-area-inset-top));background:#0b1730}
+.mbar a{color:#fff;text-decoration:none;font:700 16px Barlow,sans-serif;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.14)}
+.mbar a.b{background:#ffd100;color:#0b1730}
+.sec{break-before:auto;margin-top:34px;padding-top:6px;border-top:3px solid #f2f4f8}
+.cover{height:auto;min-height:420px;padding:28px 22px}.cover img{position:static;display:block;width:58%;max-width:260px;margin:22px auto 10px;transform:rotate(3deg)}
+.cover .t{font-size:56px}.cover .u{margin-top:16px}
+.row,.row.l{grid-template-columns:1fr 230px}
+.shot{max-width:100%}
+@media(max-width:640px){.row,.row.l{grid-template-columns:1fr}.row>.shot,.row.l>.shot{max-width:300px;margin:8px auto}
+ .three{grid-template-columns:1fr 1fr 1fr;gap:6px}.three .shot{max-height:none}h2{font-size:26px}.wide{max-width:100%;width:100%!important}}
+</style></head><body><div class="mbar"><a href="../">← Volver a la app</a><a class="b" href="../manual-es.pdf" download="ysi-manual-es.pdf">⬇ PDF</a></div><!--title: Manual de uso-->
+<div class="cover">
+ <div class="t">¿Y si...?</div>
+ <div class="s">Manual de uso. Pronostica los partidos que faltan y descubre dónde acaba tu equipo.</div>
+ <div class="lg"><span>1ª División</span><span>2ª División</span><span>1ª Federación</span><span>2ª Federación</span></div>
+ <img src="img/es/splash2.webp" loading="lazy">
+ <div class="u">🌐 santivallsm.github.io/ysi-web</div>
+</div>
+
+<div class="sec">
+<h2><span class="n">1</span>Qué es ¿Y si...?</h2>
+<p><b>¿Y si...?</b> es un juego para adivinar los resultados de los partidos que aún no se han jugado. Tú pones los marcadores y la app calcula al momento:</p>
+<ul><li>cómo quedaría la <b>clasificación</b> si pasara lo que dices,</li>
+<li>qué opciones tiene tu equipo de <b>subir, jugar el play-off o salvarse</b>,</li>
+<li>y, cuando los partidos terminan, cuántos <b>puntos de acierto</b> has ganado.</li></ul>
+<p>Los porcentajes salen de un <b>modelo estadístico</b> que estudia los goles y los resultados de cada equipo y simula el resto de la temporada miles de veces.</p>
+<h3>Cómo abrirla</h3>
+<p>Entra en <b>santivallsm.github.io/ysi-web</b> desde el móvil o el ordenador. No hace falta instalar nada ni registrarse.</p>
+<div class="box tip"><b>📲 Ponla en la pantalla de inicio como una app</b><br>
+<b>iPhone (Safari):</b> toca <i>Compartir</i> (el cuadrado con la flecha) → <i>Añadir a pantalla de inicio</i> → <i>Añadir</i>.<br>
+<b>Android (Chrome):</b> toca el menú <b>⋮</b> → <i>Instalar aplicación</i> (o <i>Añadir a pantalla de inicio</i>).<br>
+Tendrás el icono en la pantalla y se abrirá a pantalla completa, incluso sin conexión.</div>
+<h3>La presentación</h3>
+<p>Al abrir la app sale una pequeña animación sobre un campo de fútbol: un derbi, un pronóstico y cómo se mueve la clasificación. Toca <span class="btn" style="background:var(--yel);color:var(--navy)">Empieza a jugar ›</span> o <b>Saltar ›</b> para entrar.</p>
+<h2 style="margin-top:14px"><span class="n">2</span>Primeros pasos</h2>
+<p>La primera vez eliges tres cosas. Después ya no vuelven a salir; puedes cambiarlas cuando quieras en <b>Mi equipo</b>.</p>
+<div class="three">
+ <figure><img class="shot" src="img/es/onbL.webp" loading="lazy"><figcaption>1 · La liga (y el grupo)</figcaption></figure>
+ <figure><img class="shot" src="img/es/onbP.webp" loading="lazy"><figcaption>2 · Tu equipo</figcaption></figure>
+ <figure><img class="shot" src="img/es/onbR.webp" loading="lazy"><figcaption>3 · Hasta 5 rivales</figcaption></figure>
+</div>
+<p>Al elegir equipo, la app se pinta con los <b>colores de tu club</b> y se pone en su <b>idioma</b> (siempre puedes cambiarlo). Los <b>rivales</b> son los equipos que quieres vigilar de cerca: sus partidos salen aparte y con el signo ⚔️.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">3</span>La pantalla de Jornada</h2>
+<div class="row"><div>
+<h3>La tira de jornadas</h3>
+<p>Arriba están todas las jornadas. Toca una para ir a ella, o desliza el dedo.</p>
+<ul>
+<li><span class="chip c-w">J19</span> <b>Blanca:</b> aún por jugar. La barrita muestra cuántos partidos has pronosticado.</li>
+<li><span class="chip c-p">⚽ J18</span> <b>Rosa con balón:</b> jornada en juego, con algún partido ya terminado.</li>
+<li><span class="chip c-r">J17 Final</span> <b>Roja:</b> jornada terminada, con los resultados reales.</li>
+<li>Una línea amarilla marca dónde empieza la <b>2ª vuelta</b>, y al final está la bandera 🏁.</li>
+</ul>
+<h3>Los botones</h3>
+<ul>
+<li><span class="btn">Rellena con el modelo</span> pone el resultado más probable en los partidos vacíos.</li>
+<li><span class="btn g">Sortea</span> rellena los vacíos al azar, según las probabilidades.</li>
+<li><span class="btn g">Borra</span> quita los pronósticos de la jornada, y <span class="btn g">Deshacer</span> deshace el último cambio.</li>
+</ul>
+<div class="box warn">⚠️ Los pronósticos de <b>Rellena con el modelo</b> y <b>Sortea</b> sirven para ver cómo quedaría la liga, pero <b>no dan puntos</b>.</div>
+<h3>El orden de los partidos</h3>
+<p>Primero ⭐ <b>el partido de tu equipo</b>, después ⚔️ <b>los de tus rivales</b> y al final <b>el resto</b>.</p>
+</div><img class="shot" src="img/es/jornada.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">4</span>Cómo haces un pronóstico</h2>
+<img class="wide" src="img/es/card.webp" loading="lazy" style="width:120mm;display:block;margin:4px auto 10px">
+<ol style="list-style:none;padding:0">
+<li><span class="k">1</span><b>Botones 1 · X · 2.</b> 1 = gana el de casa, X = empate, 2 = gana el de fuera. El <b>%</b> es la probabilidad que le da el modelo. Si tocas uno, se pone el resultado más probable (por ejemplo, 1-0).</li>
+<li><span class="k">2</span><b>+ y −.</b> Ajusta los goles de cada equipo hasta el resultado que quieras.</li>
+<li><span class="k">3</span><b>🕑 Hora de inicio.</b> Hasta ese momento puedes cambiar el pronóstico. Cuando empieza el partido, se cierra.</li>
+<li><span class="k">4</span><b>🃏 Comodín.</b> Un partido por jornada vale el <b>doble de puntos</b>. Por defecto es el de tu equipo; puedes pasarlo a otro partido antes de que empiecen.</li>
+<li><span class="k">5</span><b>Quitar.</b> Borra el pronóstico de ese partido.</li>
+</ol>
+<p>Debajo de cada partido pone de dónde sale el pronóstico: <b>Tu pronóstico</b> (hecho por ti, puntúa), <b>⚙️ Automático</b> o <b>🎲 Sorteado</b> (hechos por la máquina, no puntúan).</p>
+<div class="box tip">💡 Cada vez que cambias un resultado, la app recalcula la clasificación y te avisa si tu equipo <b>sube ▲</b> o <b>baja ▼</b>.</div>
+<h3>Partidos en juego y partidos terminados</h3>
+<div class="three" style="grid-template-columns:1fr 1fr">
+<figure><img class="shot" src="img/es/cardL.webp" loading="lazy"><figcaption>🔒 En juego: ya no se puede cambiar</figcaption></figure>
+<figure><img class="shot" src="img/es/cardF.webp" loading="lazy"><figcaption>✅ Resultado final y los puntos que has ganado</figcaption></figure>
+</div>
+<p>Cuando un partido termina, sale el <b>resultado real</b>, tu pronóstico y los puntos: <b>+N ⭐</b>. Si ves 🃏 era el comodín, y 😱 quiere decir que has acertado una sorpresa.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">5</span>Los puntos de acierto</h2>
+<p>Cada partido terminado te da puntos según lo que hayas acertado:</p>
+<table><tr><th>Qué aciertas</th><th style="text-align:center">Puntos</th></tr>
+<tr><td>Quién gana, o que es empate (1X2)</td><td class="p">1</td></tr>
+<tr><td>Además, la diferencia de goles (2-0 y 3-1)</td><td class="p">+1</td></tr>
+<tr><td>Además, el resultado exacto</td><td class="p">+1 <span class="small">(máximo 3)</span></td></tr>
+<tr><td>😱 Sorpresa: el modelo le daba menos de un 30%</td><td class="p">+1</td></tr>
+<tr><td>😱 Gran sorpresa: menos de un 15%</td><td class="p">+2</td></tr>
+<tr><td>🃏 Comodín</td><td class="p">todo x2</td></tr></table>
+<div class="box ok"><b>Ejemplo.</b> Pones Cádiz 1-1 Sabadell y acaba 2-2. Aciertas el empate (<b>1</b>) y la diferencia de goles (<b>+1</b>). El empate tenía menos de un 30% (<b>+1</b>): son 3 puntos. Como era el comodín, <b>x2 = 6 puntos</b>.</div>
+<div class="box warn"><b>🔒 Para ser justos:</b> solo cuentan los pronósticos que has hecho tú <b>antes de que empiece el partido</b>. No cuentan los que rellena la máquina.</div>
+<h3>Los retos</h3>
+<p>🎯 Primer exacto · 💯 Pleno de jornada (todos los 1X2 de una jornada) · 🔥 Racha de 5 aciertos seguidos · ⚔️ Acierta el derbi · 😱 Gran sorpresa · 🃏 Comodín exacto. Cuando consigues uno, se enciende.</p>
+<p>El total lo ves siempre en el botón amarillo <b>⭐</b> de arriba del todo. Si lo tocas, vas a la pestaña <b>Puntuación</b>.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">6</span>La pestaña Puntuación</h2>
+<div class="row"><div>
+<p>En la barra de abajo, <b>⭐ Puntuación</b> reúne todo lo que tiene que ver con tus aciertos:</p>
+<ul>
+<li><b>El aviso de arriba.</b> Verde ✅ si la próxima jornada ya está completa. Si te faltan pronósticos, te dice cuántos y cuándo empieza, con el botón <b>Hazlos ›</b>. Cuando faltan menos de 48 horas se pone <b>rojo</b> y la pestaña muestra un <b>punto rojo</b>.</li>
+<li><b>Las próximas jornadas:</b> las 6 siguientes, con el día y la hora de inicio, una barra y "Completa", "Faltan N" o "N automáticos". Toca una para ir a ella.</li>
+<li><b>Tus puntos de acierto:</b> total, aciertos, exactos, sorpresas, comodines, los puntos de cada jornada y los retos.</li>
+<li><b>Estadísticas:</b> puntos por partido, % de aciertos 1X2 y de exactos, mejor y peor jornada, los partidos de tu equipo, lo que pones tú comparado con lo que pasa de verdad, y los equipos que mejor y peor aciertas.</li>
+<li><b>Los últimos partidos puntuados</b>, con lo que pusiste, el resultado real y los puntos.</li>
+<li><b>📘 Manual de uso</b>, en tu idioma, y las banderas para descargarlo en otro.</li>
+</ul>
+<div class="box ok">✅ Cuando rellenas el último partido de una jornada te sale <b>"¡Jornada completa!"</b>.</div>
+</div><img class="shot" src="img/es/punts.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">7</span>La Clasificación</h2>
+<div class="row l"><img class="shot" src="img/es/class.webp" loading="lazy"><div>
+<h3>Tres clasificaciones</h3>
+<ul>
+<li><b>Con mis pronósticos:</b> los resultados reales más los que has puesto tú. Es la liga "¿y si...?".</li>
+<li><b>Real:</b> solo los partidos jugados. Con las flechas <b>‹ ›</b> ves cómo estaba hace unas jornadas.</li>
+<li><b>Racha:</b> quién está más en forma. Cuenta solo los últimos partidos de cada equipo (de 1 a 10, con − y +).</li>
+</ul>
+<p>También puedes verla <b>Total</b>, solo <b>En casa</b> o solo <b>Fuera</b>.</p>
+<h3>Qué significa cada cosa</h3>
+<ul>
+<li>La línea de color de la izquierda marca las zonas: <span class="dot" style="background:#12b76a"></span> ascenso directo, <span class="dot" style="background:#2f80ed"></span> play-off, <span class="dot" style="background:#e5484d"></span> descenso (en 1ª: Champions, Europa y descenso).</li>
+<li><b>▲ ▼</b> indica cuántos puestos sube o baja cada equipo.</li>
+<li><b>Últimos 5:</b> <span class="dot" style="background:#12b76a"></span> gana, <span class="dot" style="background:#f5b800"></span> empata, <span class="dot" style="background:#e5484d"></span> pierde. Si la bolita tiene un anillo, es un partido que has pronosticado tú.</li>
+<li>Tu equipo sale destacado y los rivales llevan ⚔️.</li>
+</ul>
+<img class="shot" src="img/es/ratxa.webp" loading="lazy" style="width:62mm;margin-top:6px">
+</div></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">8</span>Mi equipo</h2>
+<div class="row"><div>
+<p>Todo lo que importa de tu equipo, recalculado cada vez que cambias un pronóstico:</p>
+<ul>
+<li><b>Las probabilidades</b> de subir, jugar el play-off o bajar (en 1ª: Champions, Europa o descenso).</li>
+<li><b>Tu objetivo:</b> elige Subir, Play-off o Salvarse y te dice cuántos puntos hacen falta, cuántas victorias y qué probabilidad hay.</li>
+<li><b>Dónde puede acabar:</b> la probabilidad de cada posición final.</li>
+<li><b>Los próximos partidos:</b> rival, 🏠 casa o ✈️ fuera, la racha del rival y tu pronóstico.</li>
+<li><b>Mis rivales</b>, <b>cambiar de equipo o de liga</b> y <b>mi cuenta</b>.</li>
+<li><b>Color de fondo:</b> toca uno de los balones para cambiar el fondo de la app. De inicio es blanco.</li>
+</ul>
+<img class="shot" src="img/es/goal.webp" loading="lazy" style="width:70mm;margin-top:6px">
+</div><img class="shot" src="img/es/equip.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">9</span>Estadísticas</h2>
+<div class="row"><div>
+<p>La pestaña <b>Estadísticas</b> es para quien quiere ir más allá. Con los botones de arriba saltas a cada bloque:</p>
+<ul>
+<li><b>Tu equipo en cifras:</b> posición, ritmo de puntos, en casa y fuera, contra los de arriba y los de abajo.</li>
+<li><b>Dónde acabará cada equipo:</b> un mapa de calor con la probabilidad de cada posición.</li>
+<li><b>Evolución de la posición</b> de tu equipo y de los rivales, jornada a jornada.</li>
+<li><b>Goleadores</b> y minutos de los goles, <b>rankings</b>, <b>fuerza según el modelo</b>, <b>casa y fuera</b>, <b>dificultad del calendario</b>, <b>rachas</b>, <b>goles</b>, la <b>tabla de resultados</b> y el <b>play-off de ascenso</b>, que puedes jugar tú.</li>
+</ul>
+<div class="box tip">💻 En el ordenador, Jornada, Clasificación y Mi equipo se ven a la vez, y debajo están la puntuación y las estadísticas.</div>
+</div><img class="shot" src="img/es/stats.webp" loading="lazy"></div>
+<img class="wide" src="img/es/desk.webp" loading="lazy" style="margin-top:8px">
+</div>
+
+<div class="sec">
+<h2><span class="n">10</span>Otras cosas útiles</h2>
+<img class="wide" src="img/es/head.webp" loading="lazy" style="width:110mm;display:block;margin:2px auto 8px">
+<ul>
+<li><b>💬 Bocadillos de ayuda:</b> si no sabes qué hace un botón, deja el ratón encima un momento o <b>mantén el dedo</b> en el móvil.</li>
+<li><b>Idioma:</b> toca la bandera de arriba (catalán, castellano, gallego o euskera, según tu equipo, y siempre castellano).</li>
+<li><b>⭐ Puntos:</b> el botón amarillo muestra tus puntos y te lleva a Puntuación.</li>
+<li><b>👤 Cuenta (opcional):</b> si entras con tu correo, los pronósticos se guardan en la nube y los tienes en el móvil y en el ordenador. Sin cuenta, se guardan solo en ese aparato.</li>
+<li><b>🔊 Sonido:</b> en la presentación suena el ambiente de una grada. El botón de abajo a la izquierda lo apaga.</li>
+<li><b>Deslizar:</b> en el móvil, desliza el dedo a derecha e izquierda para cambiar de pestaña.</li>
+</ul>
+<h2 style="margin-top:12px"><span class="n">?</span>Preguntas frecuentes</h2>
+<div class="faq">
+<h3>¿Cuándo se actualizan los resultados?</h3><p>Solos, cada 2 horas. Cuando un partido termina, en poco rato sale como "Resultado final" y se suman los puntos.</p>
+<h3>¿Por qué un pronóstico dice "No puntúa"?</h3><p>Porque lo puso la máquina (Rellena con el modelo o Sortea), porque se hizo cuando el partido ya había empezado, o porque es de antes de que existieran los puntos.</p>
+<h3>¿Puedo cambiar un pronóstico?</h3><p>Sí, tantas veces como quieras hasta que empieza el partido.</p>
+<h3>Si cambio de móvil, ¿pierdo los pronósticos?</h3><p>Sin cuenta, sí: se guardan solo en ese aparato. Con la cuenta 👤 los recuperas en cualquier sitio.</p>
+<h3>¿De dónde salen los porcentajes?</h3><p>De un modelo estadístico que mira los goles y los resultados de todos los equipos. Las sorpresas pasan, y por eso acertarlas da más puntos.</p>
+<h3>¿Puedo jugar con otra liga?</h3><p>Sí. En Mi equipo, toca <b>Cambia de liga</b>. Cada liga guarda sus pronósticos y sus puntos.</p>
+</div>
+<p class="small" style="margin-top:14px">¿Y si...? es un proyecto independiente, sin relación con LaLiga ni la RFEF. Datos: football-data.co.uk, openfootball y futboltotal.futbol. Diciembre 2026.</p>
+</div>
+</body></html>

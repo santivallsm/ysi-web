@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="eu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1730"><title>Erabiltzailearen eskuliburua · ¿Y si...?</title><link rel="icon" href="../favicon.ico"><style>@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(../fonts/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@page{size:A4;margin:14mm 14mm 16mm}
+:root{--navy:#0b1730;--blue:#1f4fb8;--yel:#ffd100;--grn:#2e8b3e;--red:#d9263a;--pink:#ffb3ba;--soft:#f2f4f8;--ink:#1b2236;--mute:#5b6478}
+*{box-sizing:border-box}body{margin:0;font:500 10.6pt/1.45 Barlow,sans-serif;color:var(--ink)}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;margin:0}
+h2{font-size:24pt;color:var(--navy);display:flex;align-items:center;gap:10px;margin:0 0 8px}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--yel);color:var(--navy);font-size:18pt}
+h3{font-size:14pt;color:var(--blue);margin:12px 0 4px}
+p{margin:4px 0 8px}ul,ol{margin:4px 0 8px;padding-left:18px}li{margin:2px 0}
+.sec{break-before:page}
+.cover{height:265mm;border-radius:18px;background:linear-gradient(160deg,#1f4fb8,#0b1730 70%);color:#fff;padding:22mm 16mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cover .t{font:800 64pt/1 'Barlow Condensed',sans-serif;color:var(--yel)}
+.cover .s{font:700 17pt/1.25 Barlow,sans-serif;margin-top:6mm;max-width:82mm}
+.cover .u{margin-top:auto;font:700 12pt Barlow;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:12px;display:inline-block;align-self:flex-start}
+.cover img{position:absolute;right:12mm;top:78mm;width:64mm;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:rotate(4deg)}
+.cover .lg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8mm;max-width:80mm}.cover .lg span{background:var(--yel);color:var(--navy);font:800 10pt Barlow;padding:4px 10px;border-radius:99px}
+.row{display:grid;grid-template-columns:1fr 58mm;gap:7mm;align-items:start;break-inside:avoid}
+.row.l{grid-template-columns:58mm 1fr}
+.shot{width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(11,23,48,.25);display:block}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;break-inside:avoid}.three figure{margin:0;text-align:center}.three .shot{max-height:80mm;width:auto;max-width:100%;margin:0 auto}.three figcaption{font:700 9.5pt Barlow;color:var(--mute);text-align:center;margin-top:4px}
+.box{background:var(--soft);border-radius:12px;padding:9px 13px;margin:8px 0;break-inside:avoid}
+.tip{background:#fffbe6;border-left:5px solid var(--yel)}
+.warn{background:#fff0f1;border-left:5px solid var(--red)}
+.ok{background:#ecf8ee;border-left:5px solid var(--grn)}
+.chip{display:inline-block;padding:1px 8px;border-radius:7px;font:800 9.5pt Barlow;border:1px solid #ccd}
+.c-w{background:#fff}.c-p{background:var(--pink)}.c-r{background:var(--red);color:#fff;border-color:var(--red)}
+.k{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font:800 9.5pt Barlow;margin-right:5px;vertical-align:1px}
+.btn{display:inline-block;padding:1px 9px;border-radius:8px;background:var(--grn);color:#fff;font:800 9.5pt Barlow}.btn.g{background:#2a2f3d}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;break-inside:avoid}td,th{padding:6px 9px;border-bottom:1px solid #e1e5ee;text-align:left}th{background:var(--navy);color:#fff;font:800 10pt Barlow}td.p{font:800 12pt 'Barlow Condensed';color:var(--blue);text-align:center;width:28mm}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.faq h3{font-size:12.5pt;color:var(--navy);margin-top:10px}
+.wide{width:100%;border-radius:10px;box-shadow:0 4px 16px rgba(11,23,48,.25);margin:6px 0}
+.small{font-size:9.5pt;color:var(--mute)}
+
+html{background:#e9edf4}body{max-width:820px;margin:0 auto;background:#fff;padding:0 18px 40px;font-size:16px}
+.mbar{position:sticky;top:0;z-index:9;display:flex;gap:10px;justify-content:space-between;align-items:center;margin:0 -18px 14px;padding:10px 14px calc(10px);padding-top:max(10px,env(safe-area-inset-top));background:#0b1730}
+.mbar a{color:#fff;text-decoration:none;font:700 16px Barlow,sans-serif;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.14)}
+.mbar a.b{background:#ffd100;color:#0b1730}
+.sec{break-before:auto;margin-top:34px;padding-top:6px;border-top:3px solid #f2f4f8}
+.cover{height:auto;min-height:420px;padding:28px 22px}.cover img{position:static;display:block;width:58%;max-width:260px;margin:22px auto 10px;transform:rotate(3deg)}
+.cover .t{font-size:56px}.cover .u{margin-top:16px}
+.row,.row.l{grid-template-columns:1fr 230px}
+.shot{max-width:100%}
+@media(max-width:640px){.row,.row.l{grid-template-columns:1fr}.row>.shot,.row.l>.shot{max-width:300px;margin:8px auto}
+ .three{grid-template-columns:1fr 1fr 1fr;gap:6px}.three .shot{max-height:none}h2{font-size:26px}.wide{max-width:100%;width:100%!important}}
+</style></head><body><div class="mbar"><a href="../">← Itzuli aplikaziora</a><a class="b" href="../manual-eu.pdf" download="ysi-manual-eu.pdf">⬇ PDF</a></div><!--title: Erabiltzailearen eskuliburua-->
+<div class="cover">
+ <div class="t">Eta baldin...?</div>
+ <div class="s">Erabiltzailearen eskuliburua. Iragarri falta diren partidak eta jakin non amaituko duen zure taldeak.</div>
+ <div class="lg"><span>1. Maila</span><span>2. Maila</span><span>1. Federazioa</span><span>2. Federazioa</span></div>
+ <img src="img/eu/splash2.webp" loading="lazy">
+ <div class="u">🌐 santivallsm.github.io/ysi-web</div>
+</div>
+
+<div class="sec">
+<h2><span class="n">1</span>Zer da Eta baldin...?</h2>
+<p><b>Eta baldin...?</b> (gaztelaniaz, <b>¿Y si...?</b>) oraindik jokatu ez diren partiden emaitzak asmatzeko jokoa da. Zuk markagailuak jartzen dituzu eta aplikazioak berehala kalkulatzen du:</p>
+<ul><li>nola geratuko litzatekeen <b>sailkapena</b> zuk esandakoa gertatuko balitz,</li>
+<li>zer aukera dituen zure taldeak <b>igotzeko, play-offa jokatzeko edo mailari eusteko</b>,</li>
+<li>eta, partidak amaitzen direnean, zenbat <b>asmatze-puntu</b> irabazi dituzun.</li></ul>
+<p>Ehunekoak <b>eredu estatistiko</b> batetik datoz: talde bakoitzaren golak eta emaitzak aztertzen ditu eta denboraldiaren gainerakoa milaka aldiz simulatzen du.</p>
+<h3>Nola ireki</h3>
+<p>Sartu <b>santivallsm.github.io/ysi-web</b> helbidera mugikorretik edo ordenagailutik. Ez da ezer instalatu behar, ezta erregistratu ere.</p>
+<div class="box tip"><b>📲 Jarri hasierako pantailan aplikazio bat bezala</b><br>
+<b>iPhone (Safari):</b> sakatu <i>Partekatu</i> (gezia duen karratua) → <i>Gehitu hasierako pantailan</i> → <i>Gehitu</i>.<br>
+<b>Android (Chrome):</b> sakatu <b>⋮</b> menua → <i>Instalatu aplikazioa</i> (edo <i>Gehitu hasierako pantailan</i>).<br>
+Ikonoa pantailan izango duzu eta pantaila osoan irekiko da, konexiorik gabe ere bai.</div>
+<h3>Aurkezpena</h3>
+<p>Aplikazioa irekitzean animazio txiki bat agertzen da futbol-zelai batean: derbi bat, iragarpen bat eta sailkapena nola mugitzen den. Sakatu <span class="btn" style="background:var(--yel);color:var(--navy)">Hasi jokatzen ›</span> edo <b>Saltatu ›</b> sartzeko.</p>
+<h2 style="margin-top:14px"><span class="n">2</span>Lehen urratsak</h2>
+<p>Lehen aldian hiru gauza aukeratzen dituzu. Gero ez dira berriro agertzen; nahi duzunean alda ditzakezu <b>Nire taldea</b> atalean.</p>
+<div class="three">
+ <figure><img class="shot" src="img/eu/onbL.webp" loading="lazy"><figcaption>1 · Liga (eta taldea)</figcaption></figure>
+ <figure><img class="shot" src="img/eu/onbP.webp" loading="lazy"><figcaption>2 · Zure taldea</figcaption></figure>
+ <figure><img class="shot" src="img/eu/onbR.webp" loading="lazy"><figcaption>3 · Gehienez 5 aurkari</figcaption></figure>
+</div>
+<p>Taldea aukeratzean, aplikazioa <b>zure klubaren koloreekin</b> margotzen da eta bere <b>hizkuntzan</b> jartzen da (beti alda dezakezu). <b>Aurkariak</b> gertutik zaindu nahi dituzun taldeak dira: haien partidak bereiz eta ⚔️ ikurrarekin agertzen dira.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">3</span>Jardunaldiaren pantaila</h2>
+<div class="row"><div>
+<h3>Jardunaldien zerrenda</h3>
+<p>Goian jardunaldi guztiak daude. Sakatu bat hara joateko, edo irristatu hatza.</p>
+<ul>
+<li><span class="chip c-w">J19</span> <b>Zuria:</b> jokatzeke. Barra txikiak erakusten du zenbat partida iragarri dituzun.</li>
+<li><span class="chip c-p">⚽ J18</span> <b>Arrosa baloiarekin:</b> jardunaldia jokoan, partidaren bat amaituta.</li>
+<li><span class="chip c-r">J17 Amaituta</span> <b>Gorria:</b> jardunaldia amaituta, benetako emaitzekin.</li>
+<li>Marra hori batek <b>2. itzulia</b> non hasten den markatzen du, eta amaieran 🏁 bandera dago.</li>
+</ul>
+<h3>Botoiak</h3>
+<ul>
+<li><span class="btn">Bete ereduarekin</span> emaitzarik probableena jartzen du partida hutsetan.</li>
+<li><span class="btn g">Zozketatu</span> hutsuneak zoriz betetzen ditu, probabilitateen arabera.</li>
+<li><span class="btn g">Ezabatu</span> jardunaldiko iragarpenak kentzen ditu, eta <span class="btn g">Desegin</span> azken aldaketa desegiten du.</li>
+</ul>
+<div class="box warn">⚠️ <b>Bete ereduarekin</b> eta <b>Zozketatu</b> botoien iragarpenek liga nola geratuko litzatekeen ikusteko balio dute, baina <b>ez dute punturik ematen</b>.</div>
+<h3>Partiden ordena</h3>
+<p>Lehenik ⭐ <b>zure taldearen partida</b>, gero ⚔️ <b>zure aurkarienak</b> eta azkenik <b>gainerakoak</b>.</p>
+</div><img class="shot" src="img/eu/jornada.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">4</span>Nola egin iragarpen bat</h2>
+<img class="wide" src="img/eu/card.webp" loading="lazy" style="width:120mm;display:block;margin:4px auto 10px">
+<ol style="list-style:none;padding:0">
+<li><span class="k">1</span><b>1 · X · 2 botoiak.</b> 1 = etxekoak irabazi, X = berdinketa, 2 = kanpokoak irabazi. <b>%</b> ereduak ematen dion probabilitatea da. Bat sakatzen baduzu, emaitzarik probableena jartzen da (adibidez, 1-0).</li>
+<li><span class="k">2</span><b>+ eta −.</b> Doitu talde bakoitzaren golak nahi duzun emaitzara arte.</li>
+<li><span class="k">3</span><b>🕑 Hasiera-ordua.</b> Une horretara arte alda dezakezu iragarpena. Partida hasten denean, ixten da.</li>
+<li><span class="k">4</span><b>🃏 Komodina.</b> Jardunaldi bakoitzeko partida batek <b>puntu bikoitzak</b> balio ditu. Berez zure taldearena da; beste partida batera pasa dezakezu hasi aurretik.</li>
+<li><span class="k">5</span><b>Kendu.</b> Partida horren iragarpena ezabatzen du.</li>
+</ol>
+<p>Partida bakoitzaren azpian iragarpena nondik datorren jartzen du: <b>Zure iragarpena</b> (zuk egina, puntuatzen du), <b>⚙️ Automatikoa</b> edo <b>🎲 Zozketatua</b> (makinak eginak, ez dute puntuatzen).</p>
+<div class="box tip">💡 Emaitza bat aldatzen duzun bakoitzean, aplikazioak sailkapena berriro kalkulatzen du eta zure taldea <b>igotzen ▲</b> edo <b>jaisten ▼</b> den abisatzen dizu.</div>
+<h3>Jokoan dauden partidak eta amaitutakoak</h3>
+<div class="three" style="grid-template-columns:1fr 1fr">
+<figure><img class="shot" src="img/eu/cardL.webp" loading="lazy"><figcaption>🔒 Jokoan: ezin da aldatu</figcaption></figure>
+<figure><img class="shot" src="img/eu/cardF.webp" loading="lazy"><figcaption>✅ Azken emaitza eta irabazi dituzun puntuak</figcaption></figure>
+</div>
+<p>Partida bat amaitzean, <b>benetako emaitza</b>, zure iragarpena eta puntuak agertzen dira: <b>+N ⭐</b>. 🃏 ikusten baduzu komodina zen, eta 😱 ezusteko bat asmatu duzula esan nahi du.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">5</span>Asmatze-puntuak</h2>
+<p>Amaitutako partida bakoitzak puntuak ematen dizkizu asmatu duzunaren arabera:</p>
+<table><tr><th>Zer asmatzen duzu</th><th style="text-align:center">Puntuak</th></tr>
+<tr><td>Nork irabazten duen, edo berdinketa (1X2)</td><td class="p">1</td></tr>
+<tr><td>Gainera, gol-aldea (2-0 eta 3-1)</td><td class="p">+1</td></tr>
+<tr><td>Gainera, emaitza zehatza</td><td class="p">+1 <span class="small">(gehienez 3)</span></td></tr>
+<tr><td>😱 Ezustekoa: ereduak %30 baino gutxiago ematen zion</td><td class="p">+1</td></tr>
+<tr><td>😱 Ezusteko handia: %15 baino gutxiago</td><td class="p">+2</td></tr>
+<tr><td>🃏 Komodina</td><td class="p">dena x2</td></tr></table>
+<div class="box ok"><b>Adibidea.</b> Cádiz 1-1 Sabadell jartzen duzu eta 2-2 amaitzen da. Berdinketa asmatzen duzu (<b>1</b>) eta gol-aldea (<b>+1</b>). Berdinketak %30 baino gutxiago zuen (<b>+1</b>): 3 puntu. Komodina zenez, <b>x2 = 6 puntu</b>.</div>
+<div class="box warn"><b>🔒 Bidezkoa izateko:</b> zuk <b>partida hasi aurretik</b> egindako iragarpenak bakarrik zenbatzen dira. Makinak betetakoak ez.</div>
+<h3>Erronkak</h3>
+<p>🎯 Lehen emaitza zehatza · 💯 Jardunaldi osoa (jardunaldi bateko 1X2 guztiak) · 🔥 5 asmatze jarraian · ⚔️ Asmatu derbia · 😱 Ezusteko handia · 🃏 Komodin zehatza. Bat lortzen duzunean, piztu egiten da.</p>
+<p>Guztizkoa beti ikusten duzu goi-goiko <b>⭐</b> botoi horian. Sakatzen baduzu, <b>Puntuazioa</b> fitxara zoaz.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">6</span>Puntuazioa fitxa</h2>
+<div class="row"><div>
+<p>Beheko barran, <b>⭐ Puntuazioa</b> fitxak zure asmatzeekin zerikusia duen guztia biltzen du:</p>
+<ul>
+<li><b>Goiko abisua.</b> Berdea ✅ hurrengo jardunaldia osatuta badago. Iragarpenak falta badituzu, zenbat eta noiz hasten den esaten dizu, <b>Egin ›</b> botoiarekin. 48 ordu baino gutxiago falta direnean <b>gorri</b> jartzen da eta fitxak <b>puntu gorri</b> bat erakusten du.</li>
+<li><b>Hurrengo jardunaldiak:</b> hurrengo 6ak, hasiera-egun eta -orduarekin, barra batekin eta "Osatuta", "N falta" edo "N automatiko". Sakatu bat hara joateko.</li>
+<li><b>Zure asmatze-puntuak:</b> guztira, asmatzeak, zehatzak, ezustekoak, komodinak, jardunaldi bakoitzeko puntuak eta erronkak.</li>
+<li><b>Estatistikak:</b> puntuak partidako, 1X2 eta emaitza zehatzen asmatze-ehunekoa, jardunaldirik onena eta txarrena, zure taldearen partidak, zuk jartzen duzuna benetan gertatzen denarekin alderatuta, eta hobekien eta txarren asmatzen dituzun taldeak.</li>
+<li><b>Puntuatutako azken partidak</b>, zuk jarritakoarekin, benetako emaitzarekin eta puntuekin.</li>
+<li><b>📘 Eskuliburua</b> zure hizkuntzan, eta banderak beste batean deskargatzeko.</li>
+</ul>
+<div class="box ok">✅ Jardunaldi bateko azken partida betetzen duzunean <b>"Jardunaldia osatuta!"</b> agertzen da.</div>
+</div><img class="shot" src="img/eu/punts.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">7</span>Sailkapena</h2>
+<div class="row l"><img class="shot" src="img/eu/class.webp" loading="lazy"><div>
+<h3>Hiru sailkapen</h3>
+<ul>
+<li><b>Nire iragarpenekin:</b> benetako emaitzak gehi zuk jarritakoak. "Eta baldin...?" liga da.</li>
+<li><b>Benetakoa:</b> jokatutako partidak bakarrik. <b>‹ ›</b> geziekin duela jardunaldi batzuk nola zegoen ikusten duzu.</li>
+<li><b>Bolada:</b> nor dagoen sasoi onenean. Talde bakoitzaren azken partidak bakarrik zenbatzen ditu (1etik 10era, − eta + botoiekin).</li>
+</ul>
+<p><b>Guztira</b>, <b>Etxean</b> bakarrik edo <b>Kanpoan</b> bakarrik ere ikus dezakezu.</p>
+<h3>Zer esan nahi du bakoitzak</h3>
+<ul>
+<li>Ezkerreko kolore-marrak eremuak markatzen ditu: <span class="dot" style="background:#12b76a"></span> zuzeneko igoera, <span class="dot" style="background:#2f80ed"></span> play-offa, <span class="dot" style="background:#e5484d"></span> jaitsiera (1. mailan: Champions, Europa eta jaitsiera).</li>
+<li><b>▲ ▼</b> talde bakoitza zenbat postu igotzen edo jaisten den adierazten du.</li>
+<li><b>Azken 5ak:</b> <span class="dot" style="background:#12b76a"></span> irabazi, <span class="dot" style="background:#f5b800"></span> berdindu, <span class="dot" style="background:#e5484d"></span> galdu. Bolak eraztuna badu, zuk iragarritako partida da.</li>
+<li>Zure taldea nabarmenduta agertzen da eta aurkariek ⚔️ dute.</li>
+</ul>
+<img class="shot" src="img/eu/ratxa.webp" loading="lazy" style="width:62mm;margin-top:6px">
+</div></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">8</span>Nire taldea</h2>
+<div class="row"><div>
+<p>Zure taldeari buruz garrantzitsua den guztia, iragarpen bat aldatzen duzun bakoitzean berriro kalkulatuta:</p>
+<ul>
+<li><b>Probabilitateak</b>: igotzea, play-offa jokatzea edo jaistea (1. mailan: Champions, Europa edo jaitsiera).</li>
+<li><b>Zure helburua:</b> aukeratu Igo, Play-offa edo Mantendu, eta zenbat puntu behar diren, zenbat garaipen eta zer probabilitate dagoen esaten dizu.</li>
+<li><b>Non amai dezakeen:</b> azken postu bakoitzaren probabilitatea.</li>
+<li><b>Hurrengo partidak:</b> aurkaria, 🏠 etxean edo ✈️ kanpoan, aurkariaren bolada eta zure iragarpena.</li>
+<li><b>Nire aurkariak</b>, <b>taldea edo liga aldatu</b> eta <b>nire kontua</b>.</li>
+<li><b>Atzeko kolorea:</b> sakatu baloietako bat aplikazioaren atzealdea aldatzeko. Hasieran zuria da.</li>
+</ul>
+<img class="shot" src="img/eu/goal.webp" loading="lazy" style="width:70mm;margin-top:6px">
+</div><img class="shot" src="img/eu/equip.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">9</span>Estatistikak</h2>
+<div class="row"><div>
+<p><b>Estatistikak</b> fitxa harago joan nahi dutenentzat da. Goiko botoiekin bloke bakoitzera salto egiten duzu:</p>
+<ul>
+<li><b>Zure taldea zenbakitan:</b> postua, puntu-erritmoa, etxean eta kanpoan, goikoen eta behekoen aurka.</li>
+<li><b>Non amaituko duen talde bakoitzak:</b> bero-mapa bat postu bakoitzaren probabilitatearekin.</li>
+<li><b>Postuaren bilakaera</b>, zure taldearena eta aurkariena, jardunaldiz jardunaldi.</li>
+<li><b>Golegileak</b> eta golen minutuak, <b>rankingak</b>, <b>indarra ereduaren arabera</b>, <b>etxean eta kanpoan</b>, <b>egutegiaren zailtasuna</b>, <b>boladak</b>, <b>golak</b>, <b>emaitzen taula</b> eta <b>igoerako play-offa</b>, zuk joka dezakezuna.</li>
+</ul>
+<div class="box tip">💻 Ordenagailuan, Jardunaldia, Sailkapena eta Nire taldea batera ikusten dira, eta azpian puntuazioa eta estatistikak daude.</div>
+</div><img class="shot" src="img/eu/stats.webp" loading="lazy"></div>
+<img class="wide" src="img/eu/desk.webp" loading="lazy" style="margin-top:8px">
+</div>
+
+<div class="sec">
+<h2><span class="n">10</span>Beste gauza erabilgarri batzuk</h2>
+<img class="wide" src="img/eu/head.webp" loading="lazy" style="width:110mm;display:block;margin:2px auto 8px">
+<ul>
+<li><b>💬 Laguntza-hodeiak:</b> botoi batek zer egiten duen ez badakizu, utzi sagua gainean une batez edo <b>eutsi hatza</b> mugikorrean.</li>
+<li><b>Hizkuntza:</b> sakatu goiko bandera (katalana, gaztelania, galiziera edo euskara, zure taldearen arabera, eta beti gaztelania).</li>
+<li><b>⭐ Puntuak:</b> botoi horiak zure puntuak erakusten ditu eta Puntuazioa fitxara eramaten zaitu.</li>
+<li><b>👤 Kontua (aukerakoa):</b> zure posta elektronikoarekin sartzen bazara, iragarpenak hodeian gordetzen dira eta mugikorrean zein ordenagailuan dituzu. Konturik gabe, gailu horretan bakarrik gordetzen dira.</li>
+<li><b>🔊 Soinua:</b> aurkezpenean harmaila baten giroa entzuten da. Beheko ezkerreko botoiak itzaltzen du.</li>
+<li><b>Irristatu:</b> mugikorrean, irristatu hatza eskuinera eta ezkerrera fitxaz aldatzeko.</li>
+</ul>
+<h2 style="margin-top:12px"><span class="n">?</span>Ohiko galderak</h2>
+<div class="faq">
+<h3>Noiz eguneratzen dira emaitzak?</h3><p>Berez, 2 orduz behin. Partida bat amaitzen denean, handik gutxira "Azken emaitza" gisa agertzen da eta puntuak batzen dira.</p>
+<h3>Zergatik dio iragarpen batek "Ez du puntuatzen"?</h3><p>Makinak jarri zuelako (Bete ereduarekin edo Zozketatu), partida hasita zegoela egin zelako, edo puntuak egon aurretikoa delako.</p>
+<h3>Alda dezaket iragarpen bat?</h3><p>Bai, nahi adina aldiz, partida hasi arte.</p>
+<h3>Mugikorrez aldatzen badut, iragarpenak galtzen ditut?</h3><p>Konturik gabe, bai: gailu horretan bakarrik gordetzen dira. 👤 kontuarekin edonon berreskuratzen dituzu.</p>
+<h3>Nondik datoz ehunekoak?</h3><p>Talde guztien golak eta emaitzak aztertzen dituen eredu estatistiko batetik. Ezustekoak gertatzen dira, eta horregatik asmatzeak puntu gehiago ematen ditu.</p>
+<h3>Beste liga batekin joka dezaket?</h3><p>Bai. Nire taldea atalean, sakatu <b>Aldatu liga</b>. Liga bakoitzak bere iragarpenak eta puntuak gordetzen ditu.</p>
+</div>
+<p class="small" style="margin-top:14px">Eta baldin...? (¿Y si...?) proiektu independentea da, LaLigarekin eta RFEFrekin loturarik gabea. Datuak: football-data.co.uk, openfootball eta futboltotal.futbol. 2026ko abendua.</p>
+</div>
+</body></html>

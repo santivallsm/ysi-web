@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1730"><title>Manual d'ús · ¿Y si...?</title><link rel="icon" href="../favicon.ico"><style>@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(../fonts/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@page{size:A4;margin:14mm 14mm 16mm}
+:root{--navy:#0b1730;--blue:#1f4fb8;--yel:#ffd100;--grn:#2e8b3e;--red:#d9263a;--pink:#ffb3ba;--soft:#f2f4f8;--ink:#1b2236;--mute:#5b6478}
+*{box-sizing:border-box}body{margin:0;font:500 10.6pt/1.45 Barlow,sans-serif;color:var(--ink)}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;margin:0}
+h2{font-size:24pt;color:var(--navy);display:flex;align-items:center;gap:10px;margin:0 0 8px}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--yel);color:var(--navy);font-size:18pt}
+h3{font-size:14pt;color:var(--blue);margin:12px 0 4px}
+p{margin:4px 0 8px}ul,ol{margin:4px 0 8px;padding-left:18px}li{margin:2px 0}
+.sec{break-before:page}
+.cover{height:265mm;border-radius:18px;background:linear-gradient(160deg,#1f4fb8,#0b1730 70%);color:#fff;padding:22mm 16mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cover .t{font:800 64pt/1 'Barlow Condensed',sans-serif;color:var(--yel)}
+.cover .s{font:700 17pt/1.25 Barlow,sans-serif;margin-top:6mm;max-width:82mm}
+.cover .u{margin-top:auto;font:700 12pt Barlow;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:12px;display:inline-block;align-self:flex-start}
+.cover img{position:absolute;right:12mm;top:78mm;width:64mm;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:rotate(4deg)}
+.cover .lg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8mm;max-width:80mm}.cover .lg span{background:var(--yel);color:var(--navy);font:800 10pt Barlow;padding:4px 10px;border-radius:99px}
+.row{display:grid;grid-template-columns:1fr 58mm;gap:7mm;align-items:start;break-inside:avoid}
+.row.l{grid-template-columns:58mm 1fr}
+.shot{width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(11,23,48,.25);display:block}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;break-inside:avoid}.three figure{margin:0;text-align:center}.three .shot{max-height:80mm;width:auto;max-width:100%;margin:0 auto}.three figcaption{font:700 9.5pt Barlow;color:var(--mute);text-align:center;margin-top:4px}
+.box{background:var(--soft);border-radius:12px;padding:9px 13px;margin:8px 0;break-inside:avoid}
+.tip{background:#fffbe6;border-left:5px solid var(--yel)}
+.warn{background:#fff0f1;border-left:5px solid var(--red)}
+.ok{background:#ecf8ee;border-left:5px solid var(--grn)}
+.chip{display:inline-block;padding:1px 8px;border-radius:7px;font:800 9.5pt Barlow;border:1px solid #ccd}
+.c-w{background:#fff}.c-p{background:var(--pink)}.c-r{background:var(--red);color:#fff;border-color:var(--red)}
+.k{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font:800 9.5pt Barlow;margin-right:5px;vertical-align:1px}
+.btn{display:inline-block;padding:1px 9px;border-radius:8px;background:var(--grn);color:#fff;font:800 9.5pt Barlow}.btn.g{background:#2a2f3d}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;break-inside:avoid}td,th{padding:6px 9px;border-bottom:1px solid #e1e5ee;text-align:left}th{background:var(--navy);color:#fff;font:800 10pt Barlow}td.p{font:800 12pt 'Barlow Condensed';color:var(--blue);text-align:center;width:28mm}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.faq h3{font-size:12.5pt;color:var(--navy);margin-top:10px}
+.wide{width:100%;border-radius:10px;box-shadow:0 4px 16px rgba(11,23,48,.25);margin:6px 0}
+.small{font-size:9.5pt;color:var(--mute)}
+
+html{background:#e9edf4}body{max-width:820px;margin:0 auto;background:#fff;padding:0 18px 40px;font-size:16px}
+.mbar{position:sticky;top:0;z-index:9;display:flex;gap:10px;justify-content:space-between;align-items:center;margin:0 -18px 14px;padding:10px 14px calc(10px);padding-top:max(10px,env(safe-area-inset-top));background:#0b1730}
+.mbar a{color:#fff;text-decoration:none;font:700 16px Barlow,sans-serif;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.14)}
+.mbar a.b{background:#ffd100;color:#0b1730}
+.sec{break-before:auto;margin-top:34px;padding-top:6px;border-top:3px solid #f2f4f8}
+.cover{height:auto;min-height:420px;padding:28px 22px}.cover img{position:static;display:block;width:58%;max-width:260px;margin:22px auto 10px;transform:rotate(3deg)}
+.cover .t{font-size:56px}.cover .u{margin-top:16px}
+.row,.row.l{grid-template-columns:1fr 230px}
+.shot{max-width:100%}
+@media(max-width:640px){.row,.row.l{grid-template-columns:1fr}.row>.shot,.row.l>.shot{max-width:300px;margin:8px auto}
+ .three{grid-template-columns:1fr 1fr 1fr;gap:6px}.three .shot{max-height:none}h2{font-size:26px}.wide{max-width:100%;width:100%!important}}
+</style></head><body><div class="mbar"><a href="../">← Torna a l'app</a><a class="b" href="../manual-ca.pdf" download="ysi-manual-ca.pdf">⬇ PDF</a></div><!--title: Manual d'ús-->
+<div class="cover">
+ <div class="t">I si...?</div>
+ <div class="s">Manual d'ús. Pronostica els partits que falten i descobreix on acaba el teu equip.</div>
+ <div class="lg"><span>1a Divisió</span><span>2a Divisió</span><span>1a Federació</span><span>2a Federació</span></div>
+ <img src="img/ca/splash2.webp" loading="lazy">
+ <div class="u">🌐 santivallsm.github.io/ysi-web</div>
+</div>
+
+<div class="sec">
+<h2><span class="n">1</span>Què és I si...?</h2>
+<p><b>I si...?</b> (en castellà, <b>¿Y si...?</b>) és un joc per endevinar els resultats dels partits que encara no s'han jugat. Tu poses els marcadors i l'app calcula al moment:</p>
+<ul><li>com quedaria la <b>classificació</b> si passés el que dius,</li>
+<li>quines opcions té el teu equip de <b>pujar, jugar el play-off o salvar-se</b>,</li>
+<li>i, quan els partits s'acaben, quants <b>punts d'encert</b> has guanyat.</li></ul>
+<p>Els percentatges surten d'un <b>model estadístic</b> que estudia els gols i els resultats de cada equip i simula la resta de temporada milers de vegades.</p>
+<h3>Com l'obres</h3>
+<p>Entra a <b>santivallsm.github.io/ysi-web</b> des del mòbil o l'ordinador. No cal instal·lar res ni registrar-se.</p>
+<div class="box tip"><b>📲 Posa-la a la pantalla d'inici com una app</b><br>
+<b>iPhone (Safari):</b> toca <i>Comparteix</i> (el quadrat amb la fletxa) → <i>Afegeix a la pantalla d'inici</i> → <i>Afegeix</i>.<br>
+<b>Android (Chrome):</b> toca el menú <b>⋮</b> → <i>Instal·la l'aplicació</i> (o <i>Afegeix a la pantalla d'inici</i>).<br>
+Tindràs la icona a la pantalla i s'obrirà a pantalla completa, fins i tot sense connexió.</div>
+<h3>La presentació</h3>
+<p>Quan obres l'app surt una petita animació sobre un camp de futbol: un derbi, un pronòstic i com es mou la classificació. Toca <span class="btn" style="background:var(--yel);color:var(--navy)">Comença a jugar ›</span> o <b>Salta ›</b> per entrar.</p>
+<h2 style="margin-top:14px"><span class="n">2</span>Primers passos</h2>
+<p>La primera vegada tries tres coses. Després ja no et tornen a sortir; les pots canviar quan vulguis a <b>El meu equip</b>.</p>
+<div class="three">
+ <figure><img class="shot" src="img/ca/onbL.webp" loading="lazy"><figcaption>1 · La lliga (i el grup)</figcaption></figure>
+ <figure><img class="shot" src="img/ca/onbP.webp" loading="lazy"><figcaption>2 · El teu equip</figcaption></figure>
+ <figure><img class="shot" src="img/ca/onbR.webp" loading="lazy"><figcaption>3 · Fins a 5 rivals</figcaption></figure>
+</div>
+<p>Quan tries equip, l'app es pinta amb els <b>colors del teu club</b> i es posa en el seu <b>idioma</b> (sempre pots canviar-lo). Els <b>rivals</b> són els equips que vols vigilar de prop: els seus partits surten apart i amb el signe ⚔️.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">3</span>La pantalla de Jornada</h2>
+<div class="row"><div>
+<h3>La tira de jornades</h3>
+<p>A dalt hi ha totes les jornades. Toca'n una per anar-hi, o llisca el dit.</p>
+<ul>
+<li><span class="chip c-w">J19</span> <b>Blanca:</b> encara s'ha de jugar. La barreta mostra quants partits has pronosticat.</li>
+<li><span class="chip c-p">⚽ J18</span> <b>Rosa amb pilota:</b> jornada en joc, amb algun partit ja acabat.</li>
+<li><span class="chip c-r">J17 Final</span> <b>Vermella:</b> jornada acabada, amb els resultats reals.</li>
+<li>Una línia groga marca on comença la <b>2a volta</b>, i al final hi ha la bandera 🏁.</li>
+</ul>
+<h3>Els botons</h3>
+<ul>
+<li><span class="btn">Omple amb el model</span> posa el resultat més probable als partits buits.</li>
+<li><span class="btn g">Sorteja</span> omple els buits a l'atzar, segons les probabilitats.</li>
+<li><span class="btn g">Esborra</span> treu els pronòstics de la jornada, i <span class="btn g">Desfés</span> desfà l'últim canvi.</li>
+</ul>
+<div class="box warn">⚠️ Els pronòstics de <b>Omple amb el model</b> i <b>Sorteja</b> serveixen per veure com quedaria la lliga, però <b>no donen punts</b>.</div>
+<h3>L'ordre dels partits</h3>
+<p>Primer ⭐ <b>el partit del teu equip</b>, després ⚔️ <b>els dels teus rivals</b> i al final <b>la resta</b>.</p>
+</div><img class="shot" src="img/ca/jornada.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">4</span>Com fas un pronòstic</h2>
+<img class="wide" src="img/ca/card.webp" loading="lazy" style="width:120mm;display:block;margin:4px auto 10px">
+<ol style="list-style:none;padding:0">
+<li><span class="k">1</span><b>Botons 1 · X · 2.</b> 1 = guanya el de casa, X = empat, 2 = guanya el de fora. El <b>%</b> és la probabilitat que hi dona el model. Si en toques un, s'hi posa el resultat més probable (per exemple, 1-0).</li>
+<li><span class="k">2</span><b>+ i −.</b> Ajusta els gols de cada equip fins al resultat que vulguis.</li>
+<li><span class="k">3</span><b>🕑 Hora d'inici.</b> Fins aquell moment pots canviar el pronòstic. Quan comença el partit, es tanca.</li>
+<li><span class="k">4</span><b>🃏 Comodí.</b> Un partit per jornada val el <b>doble de punts</b>. Per defecte és el del teu equip; el pots passar a un altre partit abans que comencin.</li>
+<li><span class="k">5</span><b>Treu-lo.</b> Esborra el pronòstic d'aquest partit.</li>
+</ol>
+<p>A sota de cada partit hi diu d'on surt el pronòstic: <b>El teu pronòstic</b> (fet per tu, puntua), <b>⚙️ Automàtic</b> o <b>🎲 Sortejat</b> (fets per la màquina, no puntuen).</p>
+<div class="box tip">💡 Cada cop que canvies un resultat, l'app recalcula la classificació i t'avisa si el teu equip <b>puja ▲</b> o <b>baixa ▼</b>.</div>
+<h3>Partits en joc i partits acabats</h3>
+<div class="three" style="grid-template-columns:1fr 1fr">
+<figure><img class="shot" src="img/ca/cardL.webp" loading="lazy"><figcaption>🔒 En joc: ja no es pot canviar</figcaption></figure>
+<figure><img class="shot" src="img/ca/cardF.webp" loading="lazy"><figcaption>✅ Resultat final i els punts que has guanyat</figcaption></figure>
+</div>
+<p>Quan un partit s'acaba, hi surt el <b>resultat real</b>, el teu pronòstic i els punts: <b>+N ⭐</b>. Si hi veus 🃏 era el comodí, i 😱 vol dir que has encertat una sorpresa.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">5</span>Els punts d'encert</h2>
+<p>Cada partit acabat et dona punts segons el que hagis encertat:</p>
+<table><tr><th>Què encertes</th><th style="text-align:center">Punts</th></tr>
+<tr><td>Qui guanya, o que és empat (1X2)</td><td class="p">1</td></tr>
+<tr><td>A més, la diferència de gols (2-0 i 3-1)</td><td class="p">+1</td></tr>
+<tr><td>A més, el resultat exacte</td><td class="p">+1 <span class="small">(màxim 3)</span></td></tr>
+<tr><td>😱 Sorpresa: el model li donava menys d'un 30%</td><td class="p">+1</td></tr>
+<tr><td>😱 Gran sorpresa: menys d'un 15%</td><td class="p">+2</td></tr>
+<tr><td>🃏 Comodí</td><td class="p">tot x2</td></tr></table>
+<div class="box ok"><b>Exemple.</b> Poses Cádiz 1-1 Sabadell i acaba 2-2. Encertes l'empat (<b>1</b>) i la diferència de gols (<b>+1</b>). L'empat tenia menys d'un 30% (<b>+1</b>): són 3 punts. Com que era el comodí, <b>x2 = 6 punts</b>.</div>
+<div class="box warn"><b>🔒 Per ser just:</b> només compten els pronòstics que has fet tu <b>abans que comenci el partit</b>. No compten els que omple la màquina.</div>
+<h3>Els reptes</h3>
+<p>🎯 Primer exacte · 💯 Ple de jornada (tots els 1X2 d'una jornada) · 🔥 Ratxa de 5 encerts seguits · ⚔️ Endevina el derbi · 😱 Gran sorpresa · 🃏 Comodí exacte. Quan n'aconsegueixes un, s'encén.</p>
+<p>El total el veus sempre al botó groc <b>⭐</b> de dalt de tot. Si el toques, vas a la pestanya <b>Puntuació</b>.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">6</span>La pestanya Puntuació</h2>
+<div class="row"><div>
+<p>A la barra de baix, <b>⭐ Puntuació</b> reuneix tot el que té a veure amb els teus encerts:</p>
+<ul>
+<li><b>L'avís de dalt.</b> Verd ✅ si la propera jornada ja està completa. Si et falten pronòstics, et diu quants i quan comença, amb el botó <b>Fes-los ›</b>. Quan falten menys de 48 hores es posa <b>vermell</b> i la pestanya mostra un <b>punt vermell</b>.</li>
+<li><b>Les properes jornades:</b> les 6 següents, amb el dia i l'hora d'inici, una barra i "Completa", "Falten N" o "N automàtics". Toca'n una per anar-hi.</li>
+<li><b>Els teus punts d'encert:</b> total, encerts, exactes, sorpreses, comodins, els punts de cada jornada i els reptes.</li>
+<li><b>Estadístiques:</b> punts per partit, % d'encerts 1X2 i d'exactes, millor i pitjor jornada, els partits del teu equip, què poses tu comparat amb el que passa de veritat, i els equips que endevines millor i pitjor.</li>
+<li><b>Els últims partits puntuats</b>, amb el que vas posar, el resultat real i els punts.</li>
+<li><b>📘 Manual d'ús</b>, en el teu idioma, i les banderes per baixar-lo en un altre.</li>
+</ul>
+<div class="box ok">✅ Quan omples l'últim partit d'una jornada et surt <b>"Jornada completa!"</b>.</div>
+</div><img class="shot" src="img/ca/punts.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">7</span>La Classificació</h2>
+<div class="row l"><img class="shot" src="img/ca/class.webp" loading="lazy"><div>
+<h3>Tres classificacions</h3>
+<ul>
+<li><b>Amb els meus pronòstics:</b> els resultats reals més els que has posat tu. És la lliga "i si...".</li>
+<li><b>Real:</b> només els partits jugats. Amb les fletxes <b>‹ ›</b> veus com estava fa unes jornades.</li>
+<li><b>Ratxa:</b> qui està més en forma. Compta només els últims partits de cada equip (de 1 a 10, amb − i +).</li>
+</ul>
+<p>També la pots mirar <b>Total</b>, només <b>A casa</b> o només <b>A fora</b>.</p>
+<h3>Què vol dir cada cosa</h3>
+<ul>
+<li>La línia de color de l'esquerra marca les zones: <span class="dot" style="background:#12b76a"></span> ascens directe, <span class="dot" style="background:#2f80ed"></span> play-off, <span class="dot" style="background:#e5484d"></span> descens (a la 1a: Champions, Europa i descens).</li>
+<li><b>▲ ▼</b> indica quants llocs puja o baixa cada equip.</li>
+<li><b>Últims 5:</b> <span class="dot" style="background:#12b76a"></span> guanya, <span class="dot" style="background:#f5b800"></span> empata, <span class="dot" style="background:#e5484d"></span> perd. Si la boleta té una anella, és un partit que has pronosticat tu.</li>
+<li>El teu equip surt destacat i els rivals porten ⚔️.</li>
+</ul>
+<img class="shot" src="img/ca/ratxa.webp" loading="lazy" style="width:62mm;margin-top:6px">
+</div></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">8</span>El meu equip</h2>
+<div class="row"><div>
+<p>Tot el que importa del teu equip, recalculat cada vegada que canvies un pronòstic:</p>
+<ul>
+<li><b>Les probabilitats</b> de pujar, jugar el play-off o baixar (a la 1a: Champions, Europa o descens).</li>
+<li><b>El teu objectiu:</b> tria Pujar, Play-off o Salvar-se i et diu quants punts calen, quantes victòries i quina probabilitat hi ha.</li>
+<li><b>On pot acabar:</b> la probabilitat de cada posició final.</li>
+<li><b>Els propers partits:</b> rival, 🏠 casa o ✈️ fora, la ratxa del rival i el teu pronòstic.</li>
+<li><b>Els meus rivals</b>, <b>canviar d'equip o de lliga</b> i <b>el meu compte</b>.</li>
+<li><b>Color de fons:</b> toca una de les pilotes per canviar el fons de l'app. D'inici és blanc.</li>
+</ul>
+<img class="shot" src="img/ca/goal.webp" loading="lazy" style="width:70mm;margin-top:6px">
+</div><img class="shot" src="img/ca/equip.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">9</span>Estadístiques</h2>
+<div class="row"><div>
+<p>La pestanya <b>Estadístiques</b> és per als que volen anar més enllà. Amb els botons de dalt saltes a cada bloc:</p>
+<ul>
+<li><b>El teu equip en xifres:</b> posició, ritme de punts, a casa i a fora, contra els de dalt i els de baix.</li>
+<li><b>On acabarà cada equip:</b> un mapa de calor amb la probabilitat de cada posició.</li>
+<li><b>Evolució de la posició</b> del teu equip i dels rivals, jornada a jornada.</li>
+<li><b>Golejadors</b> i minuts dels gols, <b>rànquings</b>, <b>força segons el model</b>, <b>casa i fora</b>, <b>dificultat del calendari</b>, <b>ratxes</b>, <b>gols</b>, la <b>graella de resultats</b> i el <b>play-off d'ascens</b>, que pots jugar tu.</li>
+</ul>
+<div class="box tip">💻 A l'ordinador, Jornada, Classificació i El meu equip es veuen alhora, i a sota hi ha la puntuació i les estadístiques.</div>
+</div><img class="shot" src="img/ca/stats.webp" loading="lazy"></div>
+<img class="wide" src="img/ca/desk.webp" loading="lazy" style="margin-top:8px">
+</div>
+
+<div class="sec">
+<h2><span class="n">10</span>Altres coses útils</h2>
+<img class="wide" src="img/ca/head.webp" loading="lazy" style="width:110mm;display:block;margin:2px auto 8px">
+<ul>
+<li><b>💬 Núvols d'ajuda:</b> si no saps què fa un botó, deixa-hi el ratolí a sobre un moment o <b>mantén-hi el dit</b> al mòbil.</li>
+<li><b>Idioma:</b> toca la bandera de dalt (català, castellà, gallec o basc, segons el teu equip, i sempre castellà).</li>
+<li><b>⭐ Punts:</b> el botó groc mostra els teus punts i et porta a Puntuació.</li>
+<li><b>👤 Compte (opcional):</b> si entres amb el teu correu, els pronòstics es guarden al núvol i els tens al mòbil i a l'ordinador. Sense compte, es guarden només en aquell aparell.</li>
+<li><b>🔊 So:</b> a la presentació sona l'ambient d'una grada. El botó de baix a l'esquerra l'apaga.</li>
+<li><b>Lliscar:</b> al mòbil, llisca el dit a dreta i esquerra per canviar de pestanya.</li>
+</ul>
+<h2 style="margin-top:12px"><span class="n">?</span>Preguntes freqüents</h2>
+<div class="faq">
+<h3>Quan s'actualitzen els resultats?</h3><p>Sols, cada 2 hores. Quan un partit s'acaba, en poca estona surt com a "Resultat final" i se sumen els punts.</p>
+<h3>Per què un pronòstic diu "No puntua"?</h3><p>Perquè el va posar la màquina (Omple amb el model o Sorteja), perquè es va fer quan el partit ja havia començat, o perquè és d'abans que existissin els punts.</p>
+<h3>Puc canviar un pronòstic?</h3><p>Sí, tantes vegades com vulguis fins que comença el partit.</p>
+<h3>Si canvio de mòbil, perdo els pronòstics?</h3><p>Sense compte, sí: es guarden només en aquell aparell. Amb el compte 👤 els recuperes a qualsevol lloc.</p>
+<h3>D'on surten els percentatges?</h3><p>D'un model estadístic que mira els gols i els resultats de tots els equips. Les sorpreses passen, i per això encertar-les dona més punts.</p>
+<h3>Puc jugar amb una altra lliga?</h3><p>Sí. A El meu equip, toca <b>Canvia de lliga</b>. Cada lliga guarda els seus pronòstics i els seus punts.</p>
+</div>
+<p class="small" style="margin-top:14px">I si...? (¿Y si...?) és un projecte independent, sense relació amb LaLiga ni la RFEF. Dades: football-data.co.uk, openfootball i futboltotal.futbol. Desembre 2026.</p>
+</div>
+</body></html>

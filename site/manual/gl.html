@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="gl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b1730"><title>Manual de uso · ¿Y si...?</title><link rel="icon" href="../favicon.ico"><style>@font-face{font-family:'Barlow';font-weight:500;font-display:swap;src:url(../fonts/barlow-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(../fonts/barlow-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(../fonts/barlow-condensed-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@page{size:A4;margin:14mm 14mm 16mm}
+:root{--navy:#0b1730;--blue:#1f4fb8;--yel:#ffd100;--grn:#2e8b3e;--red:#d9263a;--pink:#ffb3ba;--soft:#f2f4f8;--ink:#1b2236;--mute:#5b6478}
+*{box-sizing:border-box}body{margin:0;font:500 10.6pt/1.45 Barlow,sans-serif;color:var(--ink)}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;margin:0}
+h2{font-size:24pt;color:var(--navy);display:flex;align-items:center;gap:10px;margin:0 0 8px}
+h2 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--yel);color:var(--navy);font-size:18pt}
+h3{font-size:14pt;color:var(--blue);margin:12px 0 4px}
+p{margin:4px 0 8px}ul,ol{margin:4px 0 8px;padding-left:18px}li{margin:2px 0}
+.sec{break-before:page}
+.cover{height:265mm;border-radius:18px;background:linear-gradient(160deg,#1f4fb8,#0b1730 70%);color:#fff;padding:22mm 16mm;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.cover .t{font:800 64pt/1 'Barlow Condensed',sans-serif;color:var(--yel)}
+.cover .s{font:700 17pt/1.25 Barlow,sans-serif;margin-top:6mm;max-width:82mm}
+.cover .u{margin-top:auto;font:700 12pt Barlow;background:rgba(255,255,255,.12);padding:8px 14px;border-radius:12px;display:inline-block;align-self:flex-start}
+.cover img{position:absolute;right:12mm;top:78mm;width:64mm;border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.45);transform:rotate(4deg)}
+.cover .lg{display:flex;gap:6px;flex-wrap:wrap;margin-top:8mm;max-width:80mm}.cover .lg span{background:var(--yel);color:var(--navy);font:800 10pt Barlow;padding:4px 10px;border-radius:99px}
+.row{display:grid;grid-template-columns:1fr 58mm;gap:7mm;align-items:start;break-inside:avoid}
+.row.l{grid-template-columns:58mm 1fr}
+.shot{width:100%;border-radius:12px;box-shadow:0 4px 16px rgba(11,23,48,.25);display:block}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;break-inside:avoid}.three figure{margin:0;text-align:center}.three .shot{max-height:80mm;width:auto;max-width:100%;margin:0 auto}.three figcaption{font:700 9.5pt Barlow;color:var(--mute);text-align:center;margin-top:4px}
+.box{background:var(--soft);border-radius:12px;padding:9px 13px;margin:8px 0;break-inside:avoid}
+.tip{background:#fffbe6;border-left:5px solid var(--yel)}
+.warn{background:#fff0f1;border-left:5px solid var(--red)}
+.ok{background:#ecf8ee;border-left:5px solid var(--grn)}
+.chip{display:inline-block;padding:1px 8px;border-radius:7px;font:800 9.5pt Barlow;border:1px solid #ccd}
+.c-w{background:#fff}.c-p{background:var(--pink)}.c-r{background:var(--red);color:#fff;border-color:var(--red)}
+.k{display:inline-grid;place-items:center;min-width:20px;height:20px;border-radius:50%;background:var(--navy);color:#fff;font:800 9.5pt Barlow;margin-right:5px;vertical-align:1px}
+.btn{display:inline-block;padding:1px 9px;border-radius:8px;background:var(--grn);color:#fff;font:800 9.5pt Barlow}.btn.g{background:#2a2f3d}
+table{border-collapse:collapse;width:100%;margin:6px 0 10px;break-inside:avoid}td,th{padding:6px 9px;border-bottom:1px solid #e1e5ee;text-align:left}th{background:var(--navy);color:#fff;font:800 10pt Barlow}td.p{font:800 12pt 'Barlow Condensed';color:var(--blue);text-align:center;width:28mm}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px}
+.faq h3{font-size:12.5pt;color:var(--navy);margin-top:10px}
+.wide{width:100%;border-radius:10px;box-shadow:0 4px 16px rgba(11,23,48,.25);margin:6px 0}
+.small{font-size:9.5pt;color:var(--mute)}
+
+html{background:#e9edf4}body{max-width:820px;margin:0 auto;background:#fff;padding:0 18px 40px;font-size:16px}
+.mbar{position:sticky;top:0;z-index:9;display:flex;gap:10px;justify-content:space-between;align-items:center;margin:0 -18px 14px;padding:10px 14px calc(10px);padding-top:max(10px,env(safe-area-inset-top));background:#0b1730}
+.mbar a{color:#fff;text-decoration:none;font:700 16px Barlow,sans-serif;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.14)}
+.mbar a.b{background:#ffd100;color:#0b1730}
+.sec{break-before:auto;margin-top:34px;padding-top:6px;border-top:3px solid #f2f4f8}
+.cover{height:auto;min-height:420px;padding:28px 22px}.cover img{position:static;display:block;width:58%;max-width:260px;margin:22px auto 10px;transform:rotate(3deg)}
+.cover .t{font-size:56px}.cover .u{margin-top:16px}
+.row,.row.l{grid-template-columns:1fr 230px}
+.shot{max-width:100%}
+@media(max-width:640px){.row,.row.l{grid-template-columns:1fr}.row>.shot,.row.l>.shot{max-width:300px;margin:8px auto}
+ .three{grid-template-columns:1fr 1fr 1fr;gap:6px}.three .shot{max-height:none}h2{font-size:26px}.wide{max-width:100%;width:100%!important}}
+</style></head><body><div class="mbar"><a href="../">← Volver á app</a><a class="b" href="../manual-gl.pdf" download="ysi-manual-gl.pdf">⬇ PDF</a></div><!--title: Manual de uso-->
+<div class="cover">
+ <div class="t">E se...?</div>
+ <div class="s">Manual de uso. Prognostica os partidos que faltan e descubre onde remata o teu equipo.</div>
+ <div class="lg"><span>1ª División</span><span>2ª División</span><span>1ª Federación</span><span>2ª Federación</span></div>
+ <img src="img/gl/splash2.webp" loading="lazy">
+ <div class="u">🌐 santivallsm.github.io/ysi-web</div>
+</div>
+
+<div class="sec">
+<h2><span class="n">1</span>Que é E se...?</h2>
+<p><b>E se...?</b> (en castelán, <b>¿Y si...?</b>) é un xogo para adiviñar os resultados dos partidos que aínda non se xogaron. Ti pos os marcadores e a app calcula ao momento:</p>
+<ul><li>como quedaría a <b>clasificación</b> se pasase o que dis,</li>
+<li>que opcións ten o teu equipo de <b>ascender, xogar o play-off ou salvarse</b>,</li>
+<li>e, cando os partidos rematan, cantos <b>puntos de acerto</b> gañaches.</li></ul>
+<p>As porcentaxes saen dun <b>modelo estatístico</b> que estuda os goles e os resultados de cada equipo e simula o resto da tempada miles de veces.</p>
+<h3>Como abrila</h3>
+<p>Entra en <b>santivallsm.github.io/ysi-web</b> dende o móbil ou o ordenador. Non fai falta instalar nada nin rexistrarse.</p>
+<div class="box tip"><b>📲 Pona na pantalla de inicio coma unha app</b><br>
+<b>iPhone (Safari):</b> toca <i>Compartir</i> (o cadrado coa frecha) → <i>Engadir á pantalla de inicio</i> → <i>Engadir</i>.<br>
+<b>Android (Chrome):</b> toca o menú <b>⋮</b> → <i>Instalar aplicación</i> (ou <i>Engadir á pantalla de inicio</i>).<br>
+Terás a icona na pantalla e abrirase a pantalla completa, mesmo sen conexión.</div>
+<h3>A presentación</h3>
+<p>Ao abrir a app sae unha pequena animación sobre un campo de fútbol: un derbi, un prognóstico e como se move a clasificación. Toca <span class="btn" style="background:var(--yel);color:var(--navy)">Comeza a xogar ›</span> ou <b>Saltar ›</b> para entrar.</p>
+<h2 style="margin-top:14px"><span class="n">2</span>Primeiros pasos</h2>
+<p>A primeira vez escolles tres cousas. Despois xa non volven saír; podes cambialas cando queiras en <b>O meu equipo</b>.</p>
+<div class="three">
+ <figure><img class="shot" src="img/gl/onbL.webp" loading="lazy"><figcaption>1 · A liga (e o grupo)</figcaption></figure>
+ <figure><img class="shot" src="img/gl/onbP.webp" loading="lazy"><figcaption>2 · O teu equipo</figcaption></figure>
+ <figure><img class="shot" src="img/gl/onbR.webp" loading="lazy"><figcaption>3 · Ata 5 rivais</figcaption></figure>
+</div>
+<p>Ao escoller equipo, a app píntase coas <b>cores do teu club</b> e ponse no seu <b>idioma</b> (sempre podes cambialo). Os <b>rivais</b> son os equipos que queres vixiar de preto: os seus partidos saen á parte e co signo ⚔️.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">3</span>A pantalla de Xornada</h2>
+<div class="row"><div>
+<h3>A tira de xornadas</h3>
+<p>Arriba están todas as xornadas. Toca unha para ir a ela, ou esvara o dedo.</p>
+<ul>
+<li><span class="chip c-w">J19</span> <b>Branca:</b> aínda por xogar. A barriña mostra cantos partidos prognosticaches.</li>
+<li><span class="chip c-p">⚽ J18</span> <b>Rosa con balón:</b> xornada en xogo, con algún partido xa rematado.</li>
+<li><span class="chip c-r">J17 Final</span> <b>Vermella:</b> xornada rematada, cos resultados reais.</li>
+<li>Unha liña amarela marca onde comeza a <b>2ª volta</b>, e ao final está a bandeira 🏁.</li>
+</ul>
+<h3>Os botóns</h3>
+<ul>
+<li><span class="btn">Enche co modelo</span> pon o resultado máis probable nos partidos baleiros.</li>
+<li><span class="btn g">Sortea</span> enche os baleiros ao chou, segundo as probabilidades.</li>
+<li><span class="btn g">Borra</span> quita os prognósticos da xornada, e <span class="btn g">Desfai</span> desfai o último cambio.</li>
+</ul>
+<div class="box warn">⚠️ Os prognósticos de <b>Enche co modelo</b> e <b>Sortea</b> serven para ver como quedaría a liga, pero <b>non dan puntos</b>.</div>
+<h3>A orde dos partidos</h3>
+<p>Primeiro ⭐ <b>o partido do teu equipo</b>, despois ⚔️ <b>os dos teus rivais</b> e ao final <b>o resto</b>.</p>
+</div><img class="shot" src="img/gl/jornada.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">4</span>Como fas un prognóstico</h2>
+<img class="wide" src="img/gl/card.webp" loading="lazy" style="width:120mm;display:block;margin:4px auto 10px">
+<ol style="list-style:none;padding:0">
+<li><span class="k">1</span><b>Botóns 1 · X · 2.</b> 1 = gaña o da casa, X = empate, 2 = gaña o de fóra. A <b>%</b> é a probabilidade que lle dá o modelo. Se tocas un, ponse o resultado máis probable (por exemplo, 1-0).</li>
+<li><span class="k">2</span><b>+ e −.</b> Axusta os goles de cada equipo ata o resultado que queiras.</li>
+<li><span class="k">3</span><b>🕑 Hora de inicio.</b> Ata ese momento podes cambiar o prognóstico. Cando comeza o partido, péchase.</li>
+<li><span class="k">4</span><b>🃏 Comodín.</b> Un partido por xornada vale o <b>dobre de puntos</b>. Por defecto é o do teu equipo; podes pasalo a outro partido antes de que comecen.</li>
+<li><span class="k">5</span><b>Quitalo.</b> Borra o prognóstico dese partido.</li>
+</ol>
+<p>Debaixo de cada partido pon de onde sae o prognóstico: <b>O teu prognóstico</b> (feito por ti, puntúa), <b>⚙️ Automático</b> ou <b>🎲 Sorteado</b> (feitos pola máquina, non puntúan).</p>
+<div class="box tip">💡 Cada vez que cambias un resultado, a app recalcula a clasificación e avísate se o teu equipo <b>sobe ▲</b> ou <b>baixa ▼</b>.</div>
+<h3>Partidos en xogo e partidos rematados</h3>
+<div class="three" style="grid-template-columns:1fr 1fr">
+<figure><img class="shot" src="img/gl/cardL.webp" loading="lazy"><figcaption>🔒 En xogo: xa non se pode cambiar</figcaption></figure>
+<figure><img class="shot" src="img/gl/cardF.webp" loading="lazy"><figcaption>✅ Resultado final e os puntos que gañaches</figcaption></figure>
+</div>
+<p>Cando un partido remata, sae o <b>resultado real</b>, o teu prognóstico e os puntos: <b>+N ⭐</b>. Se ves 🃏 era o comodín, e 😱 quere dicir que acertaches unha sorpresa.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">5</span>Os puntos de acerto</h2>
+<p>Cada partido rematado dáche puntos segundo o que acertases:</p>
+<table><tr><th>Que acertas</th><th style="text-align:center">Puntos</th></tr>
+<tr><td>Quen gaña, ou que é empate (1X2)</td><td class="p">1</td></tr>
+<tr><td>Ademais, a diferenza de goles (2-0 e 3-1)</td><td class="p">+1</td></tr>
+<tr><td>Ademais, o resultado exacto</td><td class="p">+1 <span class="small">(máximo 3)</span></td></tr>
+<tr><td>😱 Sorpresa: o modelo dáballe menos dun 30%</td><td class="p">+1</td></tr>
+<tr><td>😱 Gran sorpresa: menos dun 15%</td><td class="p">+2</td></tr>
+<tr><td>🃏 Comodín</td><td class="p">todo x2</td></tr></table>
+<div class="box ok"><b>Exemplo.</b> Pos Cádiz 1-1 Sabadell e remata 2-2. Acertas o empate (<b>1</b>) e a diferenza de goles (<b>+1</b>). O empate tiña menos dun 30% (<b>+1</b>): son 3 puntos. Como era o comodín, <b>x2 = 6 puntos</b>.</div>
+<div class="box warn"><b>🔒 Para ser xustos:</b> só contan os prognósticos que fixeches ti <b>antes de que comece o partido</b>. Non contan os que enche a máquina.</div>
+<h3>Os retos</h3>
+<p>🎯 Primeiro exacto · 💯 Pleno de xornada (todos os 1X2 dunha xornada) · 🔥 Racha de 5 acertos seguidos · ⚔️ Acerta o derbi · 😱 Gran sorpresa · 🃏 Comodín exacto. Cando consegues un, acéndese.</p>
+<p>O total vélo sempre no botón amarelo <b>⭐</b> de arriba de todo. Se o tocas, vas á lapela <b>Puntuación</b>.</p>
+</div>
+
+<div class="sec">
+<h2><span class="n">6</span>A lapela Puntuación</h2>
+<div class="row"><div>
+<p>Na barra de abaixo, <b>⭐ Puntuación</b> reúne todo o que ten que ver cos teus acertos:</p>
+<ul>
+<li><b>O aviso de arriba.</b> Verde ✅ se a próxima xornada xa está completa. Se che faltan prognósticos, dicche cantos e cando comeza, co botón <b>Faino ›</b>. Cando faltan menos de 48 horas ponse <b>vermello</b> e a lapela mostra un <b>punto vermello</b>.</li>
+<li><b>As próximas xornadas:</b> as 6 seguintes, co día e a hora de inicio, unha barra e "Completa", "Faltan N" ou "N automáticos". Toca unha para ir a ela.</li>
+<li><b>Os teus puntos de acerto:</b> total, acertos, exactos, sorpresas, comodíns, os puntos de cada xornada e os retos.</li>
+<li><b>Estatísticas:</b> puntos por partido, % de acertos 1X2 e de exactos, mellor e peor xornada, os partidos do teu equipo, o que pos ti comparado co que pasa de verdade, e os equipos que mellor e peor acertas.</li>
+<li><b>Os últimos partidos puntuados</b>, co que puxeches, o resultado real e os puntos.</li>
+<li><b>📘 Manual de uso</b>, no teu idioma, e as bandeiras para descargalo noutro.</li>
+</ul>
+<div class="box ok">✅ Cando enches o último partido dunha xornada sáeche <b>"Xornada completa!"</b>.</div>
+</div><img class="shot" src="img/gl/punts.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">7</span>A Clasificación</h2>
+<div class="row l"><img class="shot" src="img/gl/class.webp" loading="lazy"><div>
+<h3>Tres clasificacións</h3>
+<ul>
+<li><b>Cos meus prognósticos:</b> os resultados reais máis os que puxeches ti. É a liga "e se...?".</li>
+<li><b>Real:</b> só os partidos xogados. Coas frechas <b>‹ ›</b> ves como estaba hai unhas xornadas.</li>
+<li><b>Racha:</b> quen está máis en forma. Conta só os últimos partidos de cada equipo (de 1 a 10, con − e +).</li>
+</ul>
+<p>Tamén podes vela <b>Total</b>, só <b>Na casa</b> ou só <b>Fóra</b>.</p>
+<h3>Que significa cada cousa</h3>
+<ul>
+<li>A liña de cor da esquerda marca as zonas: <span class="dot" style="background:#12b76a"></span> ascenso directo, <span class="dot" style="background:#2f80ed"></span> play-off, <span class="dot" style="background:#e5484d"></span> descenso (en 1ª: Champions, Europa e descenso).</li>
+<li><b>▲ ▼</b> indica cantos postos sobe ou baixa cada equipo.</li>
+<li><b>Últimos 5:</b> <span class="dot" style="background:#12b76a"></span> gaña, <span class="dot" style="background:#f5b800"></span> empata, <span class="dot" style="background:#e5484d"></span> perde. Se a boliña ten un anel, é un partido que prognosticaches ti.</li>
+<li>O teu equipo sae destacado e os rivais levan ⚔️.</li>
+</ul>
+<img class="shot" src="img/gl/ratxa.webp" loading="lazy" style="width:62mm;margin-top:6px">
+</div></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">8</span>O meu equipo</h2>
+<div class="row"><div>
+<p>Todo o que importa do teu equipo, recalculado cada vez que cambias un prognóstico:</p>
+<ul>
+<li><b>As probabilidades</b> de ascender, xogar o play-off ou baixar (en 1ª: Champions, Europa ou descenso).</li>
+<li><b>O teu obxectivo:</b> escolle Ascender, Play-off ou Salvarse e dicche cantos puntos fan falta, cantas vitorias e que probabilidade hai.</li>
+<li><b>Onde pode rematar:</b> a probabilidade de cada posición final.</li>
+<li><b>Os próximos partidos:</b> rival, 🏠 casa ou ✈️ fóra, a racha do rival e o teu prognóstico.</li>
+<li><b>Os meus rivais</b>, <b>cambiar de equipo ou de liga</b> e <b>a miña conta</b>.</li>
+<li><b>Cor de fondo:</b> toca un dos balóns para cambiar o fondo da app. De inicio é branco.</li>
+</ul>
+<img class="shot" src="img/gl/goal.webp" loading="lazy" style="width:70mm;margin-top:6px">
+</div><img class="shot" src="img/gl/equip.webp" loading="lazy"></div>
+</div>
+
+<div class="sec">
+<h2><span class="n">9</span>Estatísticas</h2>
+<div class="row"><div>
+<p>A lapela <b>Estatísticas</b> é para quen quere ir máis alá. Cos botóns de arriba saltas a cada bloque:</p>
+<ul>
+<li><b>O teu equipo en cifras:</b> posición, ritmo de puntos, na casa e fóra, contra os de arriba e os de abaixo.</li>
+<li><b>Onde rematará cada equipo:</b> un mapa de calor coa probabilidade de cada posición.</li>
+<li><b>Evolución da posición</b> do teu equipo e dos rivais, xornada a xornada.</li>
+<li><b>Goleadores</b> e minutos dos goles, <b>clasificacións</b>, <b>forza segundo o modelo</b>, <b>casa e fóra</b>, <b>dificultade do calendario</b>, <b>rachas</b>, <b>goles</b>, a <b>táboa de resultados</b> e o <b>play-off de ascenso</b>, que podes xogar ti.</li>
+</ul>
+<div class="box tip">💻 No ordenador, Xornada, Clasificación e O meu equipo vense á vez, e debaixo están a puntuación e as estatísticas.</div>
+</div><img class="shot" src="img/gl/stats.webp" loading="lazy"></div>
+<img class="wide" src="img/gl/desk.webp" loading="lazy" style="margin-top:8px">
+</div>
+
+<div class="sec">
+<h2><span class="n">10</span>Outras cousas útiles</h2>
+<img class="wide" src="img/gl/head.webp" loading="lazy" style="width:110mm;display:block;margin:2px auto 8px">
+<ul>
+<li><b>💬 Globos de axuda:</b> se non sabes que fai un botón, deixa o rato enriba un momento ou <b>mantén o dedo</b> no móbil.</li>
+<li><b>Idioma:</b> toca a bandeira de arriba (catalán, castelán, galego ou éuscaro, segundo o teu equipo, e sempre castelán).</li>
+<li><b>⭐ Puntos:</b> o botón amarelo mostra os teus puntos e lévate a Puntuación.</li>
+<li><b>👤 Conta (opcional):</b> se entras co teu correo, os prognósticos gárdanse na nube e tes eles no móbil e no ordenador. Sen conta, gárdanse só nese aparello.</li>
+<li><b>🔊 Son:</b> na presentación soa o ambiente dunha bancada. O botón de abaixo á esquerda apágao.</li>
+<li><b>Esvarar:</b> no móbil, esvara o dedo á dereita e á esquerda para cambiar de lapela.</li>
+</ul>
+<h2 style="margin-top:12px"><span class="n">?</span>Preguntas frecuentes</h2>
+<div class="faq">
+<h3>Cando se actualizan os resultados?</h3><p>Sós, cada 2 horas. Cando un partido remata, en pouco tempo sae como "Resultado final" e súmanse os puntos.</p>
+<h3>Por que un prognóstico di "Non puntúa"?</h3><p>Porque o puxo a máquina (Enche co modelo ou Sortea), porque se fixo cando o partido xa comezara, ou porque é de antes de que existisen os puntos.</p>
+<h3>Podo cambiar un prognóstico?</h3><p>Si, tantas veces como queiras ata que comeza o partido.</p>
+<h3>Se cambio de móbil, perdo os prognósticos?</h3><p>Sen conta, si: gárdanse só nese aparello. Coa conta 👤 recupéralos en calquera sitio.</p>
+<h3>De onde saen as porcentaxes?</h3><p>Dun modelo estatístico que mira os goles e os resultados de todos os equipos. As sorpresas pasan, e por iso acertalas dá máis puntos.</p>
+<h3>Podo xogar con outra liga?</h3><p>Si. En O meu equipo, toca <b>Cambia de liga</b>. Cada liga garda os seus prognósticos e os seus puntos.</p>
+</div>
+<p class="small" style="margin-top:14px">E se...? (¿Y si...?) é un proxecto independente, sen relación con LaLiga nin a RFEF. Datos: football-data.co.uk, openfootball e futboltotal.futbol. Decembro 2026.</p>
+</div>
+</body></html>
