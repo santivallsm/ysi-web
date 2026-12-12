@@ -152,7 +152,7 @@ td.pts{font:800 20px "Barlow Condensed",sans-serif}
 .lgs b{display:block;font:800 21px/1.1 "Barlow Condensed",sans-serif}
 .lgs small{color:var(--mute);font-weight:600;font-size:13px}
 .lgs .tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--go);color:#fff}
-.lgs button[aria-disabled=true]{opacity:.6}.lgs button[aria-disabled=true] .tag{background:var(--line);color:var(--mute)}
+.lgs button[aria-disabled=true]{opacity:.6}.lgs button.lgcur{box-shadow:0 0 0 3px var(--go)}#onbP button[aria-pressed=true]{box-shadow:0 0 0 3px var(--go);background:color-mix(in srgb,var(--go) 22%,var(--soft))}.lgs button[aria-disabled=true] .tag{background:var(--line);color:var(--mute)}
 .back{font-weight:700;color:var(--mute);padding:8px 0;min-height:40px}
 .chl{margin-top:12px;width:100%}
 .onb h2{font:800 34px/1.05 "Barlow Condensed",sans-serif;margin:8px 0 6px}
@@ -514,7 +514,7 @@ function renderGroups(lg){const l=LNG(),x=LGS.find(y=>y[0]===lg);$('onbLT').text
   $('onbL').innerHTML=`<button class="back" data-back="1" style="display:block;min-height:40px;background:none;padding:0">${t('back')}</button>`+Array.from({length:x[4]},(_,i)=>{const k=lg+'G'+(i+1),d=DATA[k],ex=d?Object.values(d.T).map(v=>v[1]).sort().slice(0,4).join(', ')+'…':'';
    return `<button data-lg="${lg}" data-g="${i+1}" aria-disabled="${!d}"><span class="ic" style="background:${x[2]}">${i+1}</span><span><b>${t('grp',i+1)}</b><small>${ex}</small></span><span class="tag">${d?t('play'):t('soon')}</span></button>`}).join('')}
 function renderLeagues(){const l=LNG();$('onbLT').textContent=t('onbLT');$('onbLP').textContent=t('onbLP');
-  $('onbL').innerHTML=LGS.map(([id,ab,c,nt,ng,on])=>`<button data-lg="${id}" aria-disabled="${!on}"><span class="ic" style="background:${c}">${ab}</span><span><b>${LGN[l][id]}</b><small>${ng?t('groups',ng)+(nt?' · '+t('teams',nt):''):t('teams',nt)}</small></span><span class="tag">${on?t('play'):t('soon')}</span></button>`).join('')}
+  $('onbL').innerHTML=LGS.map(([id,ab,c,nt,ng,on])=>`<button data-lg="${id}" aria-disabled="${!on}"${S.picked&&!S.needTeam&&(LG===id||LG.startsWith(id+'G'))?' class="lgcur"':''}><span class="ic" style="background:${c}">${ab}</span><span><b>${LGN[l][id]}</b><small>${ng?t('groups',ng)+(nt?' · '+t('teams',nt):''):t('teams',nt)}</small></span><span class="tag">${on?t('play'):t('soon')}</span></button>`).join('')}
 const fillSteps=()=>document.querySelectorAll('.stp3').forEach(el=>{const n=+el.dataset.s;el.innerHTML=[t('stL'),t('stT'),t('stR')].map((x,i)=>`<span class="${i+1===n?'on':i+1<n?'ok':''}"><b>${i+1<n?'✓':i+1}</b>${x}</span>`).join('<i></i>')});
 const openOnb=()=>{renderLeagues();fillSteps();$('onbX').hidden=!S.picked||!!S.needTeam;$('onbS1').hidden=false;$('onbS2').hidden=true;$('onbS3').hidden=true;$('onb').hidden=false;window.scrollTo(0,0)};
 const navLang=(()=>{const l=(navigator.language||'').slice(0,2);return I[l]?l:'es'})();
@@ -850,8 +850,9 @@ $('pick').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!
 $('mes').onclick=()=>show('E');
 $('lng').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l==='es'?'es':null;changed()});
 show(S.tab||'J');
-applyLang();$('onbP').innerHTML=C.slice().sort((a,b)=>sh(a).localeCompare(sh(b))).map(c=>`<button data-c="${c}">${shirt(c)}${sh(c)}</button>`).join('');
-if(!S.picked||S.needTeam){openOnb();if(S.needTeam&&S.picked!==undefined){$('onbS1').hidden=true;$('onbS2').hidden=false}}
+applyLang();$('onbP').innerHTML=C.slice().sort((a,b)=>sh(a).localeCompare(sh(b))).map(c=>`<button data-c="${c}"${S.picked&&!S.needTeam&&c===S.st?' aria-pressed="true"':''}>${shirt(c)}${sh(c)}</button>`).join('');
+if(!S.picked||S.needTeam){try{sessionStorage.setItem('ysi-onb','1')}catch(e){}openOnb();if(S.needTeam&&S.picked!==undefined){$('onbS1').hidden=true;$('onbS2').hidden=false}}
+else if(!matchMedia('(min-width:1100px)').matches){let seen=false;try{seen=sessionStorage.getItem('ysi-onb')==='1';sessionStorage.setItem('ysi-onb','1')}catch(e){}if(!seen)openOnb()}
 $('onbL').addEventListener('click',e=>{if(e.target.closest('[data-back]')){renderLeagues();return}const b=e.target.closest('[data-lg]');if(!b)return;if(b.getAttribute('aria-disabled')==='true'){toast(t('soonT'));return}const lg=b.dataset.lg,ng=LGS.find(x=>x[0]===lg)[4];if(ng&&!b.dataset.g){renderGroups(lg);return}const key=ng?lg+'G'+b.dataset.g:lg;if(key!==LG){S.lg=key;S.needTeam=true;S.picked=S.picked||false;S.j=0;save();location.reload();return}$('onbS1').hidden=true;$('onbS2').hidden=false;window.scrollTo(0,0)});
 $('onbB').onclick=()=>{renderLeagues();$('onbS1').hidden=false;$('onbS2').hidden=true};
 $('chL').onclick=openOnb;$('dtL').onclick=openOnb;$('dtT').onclick=()=>{openOnb();$('onbS1').hidden=true;$('onbS2').hidden=false};$('dtR').onclick=()=>openRv(false);$('onbX').onclick=()=>{$('onb').hidden=true};document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('onb').hidden&&S.picked&&!S.needTeam)$('onb').hidden=true});
@@ -864,7 +865,7 @@ $('chL').onclick=openOnb;$('dtL').onclick=openOnb;$('dtT').onclick=()=>{openOnb(
   const i=TABS.indexOf(S.tab||'J'),j=i+(dx<0?1:-1);if(j<0||j>=TABS.length)return;
   show(TABS[j]);m.classList.remove('swl','swr');void m.offsetWidth;m.classList.add(dx<0?'swl':'swr')},{passive:true});}
 splash();
-$('onbP').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;S.st=b.dataset.c;S.picked=true;S.needTeam=false;setRv(sugg());save();applyLang();openRv(true)});
+$('onbP').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const keep=S.picked&&!S.needTeam&&S.st===b.dataset.c&&rvs();S.st=b.dataset.c;S.picked=true;S.needTeam=false;if(!keep)setRv(sugg());save();applyLang();openRv(true)});
 $('onbR').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const c=b.dataset.r,a=[...(rvs()||[])],i=a.indexOf(c);if(i>=0)a.splice(i,1);else{if(a.length>=5){toast(t('rvMax'));return}a.push(c)}setRv(a);save();renderRvPick()});
 $('onbRD').onclick=()=>{$('onb').hidden=true;$('onbS3').hidden=true;changed();if(rvFirst){show('J');toast(t('welcome',sh(S.st),S.j))}else show('E')};
 $('rvE').onclick=()=>openRv(false);
