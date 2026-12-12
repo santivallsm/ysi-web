@@ -855,8 +855,10 @@ const toast=(msg,c='')=>{const e=$('toast');e.textContent=msg;e.className='toast
 const snap=()=>{hist.push(JSON.stringify(S.P));if(hist.length>40)hist.shift()};
 const changed=()=>{save();render()};
 /* ===== cloud accounts (Supabase, optional) ===== */
-const SB_URL='',SB_KEY='';
-const ACC=(()=>{const SK='ysi-sb',ok=!!(SB_URL&&SB_KEY)&&window.top===window&&(location.protocol==='https:'||location.hostname==='localhost');
+const SB_URL='https://grructlqxdmakxydaclk.supabase.co',SB_KEY='sb_publishable_PDwF4eDyKuSffFNXiPF4pw_ChXU83t6',SB_BETA=true;
+const ACC=(()=>{const SK='ysi-sb';try{if(/[?&]compte\b/.test(location.search))localStorage.setItem('ysi-beta','1')}catch(e){}
+ let beta=false;try{beta=localStorage.getItem('ysi-beta')==='1'}catch(e){}
+ const ok=!!(SB_URL&&SB_KEY)&&(!SB_BETA||beta||/access_token=/.test(location.hash))&&window.top===window&&(location.protocol==='https:'||location.hostname==='localhost');
  let ses=null;try{ses=JSON.parse(localStorage.getItem(SK))}catch(e){}
  const keep=x=>{ses=x;try{x?localStorage.setItem(SK,JSON.stringify(x)):localStorage.removeItem(SK)}catch(e){}};
  const H=(tok)=>({'apikey':SB_KEY,'Content-Type':'application/json',...(tok?{'Authorization':'Bearer '+tok}:{})});
@@ -1020,6 +1022,6 @@ $('rvE').onclick=()=>openRv(false);
  const g=$('sgrid'),ix=$('sidx');const bi=()=>{const bx=[...g.children].filter(x=>x.querySelector('h3'));ix.innerHTML=bx.map((x,i)=>'<button data-si="'+i+'">'+x.querySelector('h3').textContent.replace(/[<&]/g,'')+'</button>').join('');ix._bx=bx};
  new MutationObserver(bi).observe(g,{childList:true});bi();ix.addEventListener('click',e=>{const b=e.target.closest('[data-si]');if(b&&ix._bx[+b.dataset.si])ix._bx[+b.dataset.si].scrollIntoView({behavior:'smooth',block:'start'})})})();
 </script>
-<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=202612121118'))</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=202612121125'))</script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b764ba1bb1ce48a78d563d6af3c8e80d"}'></script>
 </body></html>

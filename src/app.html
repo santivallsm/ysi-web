@@ -840,8 +840,10 @@ const toast=(msg,c='')=>{const e=$('toast');e.textContent=msg;e.className='toast
 const snap=()=>{hist.push(JSON.stringify(S.P));if(hist.length>40)hist.shift()};
 const changed=()=>{save();render()};
 /* ===== cloud accounts (Supabase, optional) ===== */
-const SB_URL='',SB_KEY='';
-const ACC=(()=>{const SK='ysi-sb',ok=!!(SB_URL&&SB_KEY)&&window.top===window&&(location.protocol==='https:'||location.hostname==='localhost');
+const SB_URL='https://grructlqxdmakxydaclk.supabase.co',SB_KEY='sb_publishable_PDwF4eDyKuSffFNXiPF4pw_ChXU83t6',SB_BETA=true;
+const ACC=(()=>{const SK='ysi-sb';try{if(/[?&]compte\b/.test(location.search))localStorage.setItem('ysi-beta','1')}catch(e){}
+ let beta=false;try{beta=localStorage.getItem('ysi-beta')==='1'}catch(e){}
+ const ok=!!(SB_URL&&SB_KEY)&&(!SB_BETA||beta||/access_token=/.test(location.hash))&&window.top===window&&(location.protocol==='https:'||location.hostname==='localhost');
  let ses=null;try{ses=JSON.parse(localStorage.getItem(SK))}catch(e){}
  const keep=x=>{ses=x;try{x?localStorage.setItem(SK,JSON.stringify(x)):localStorage.removeItem(SK)}catch(e){}};
  const H=(tok)=>({'apikey':SB_KEY,'Content-Type':'application/json',...(tok?{'Authorization':'Bearer '+tok}:{})});
