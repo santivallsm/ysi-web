@@ -8,6 +8,7 @@ MIN = re.compile(r"^(\d+)(?:\+\d+)?'$")
 out = {}; bad = 0
 for fid, ev in c['ev'].items():
     lg, r, h, a, url = c['fx'][fid]
+    if ev.get('none'): continue  # futboltotal has no chronology for this match
     seg = ev.get('raw', '').split('|'); gl = []
     for k, x in enumerate(seg):
         if not x.startswith('¡GOL!'): continue

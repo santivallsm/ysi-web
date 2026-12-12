@@ -57,6 +57,7 @@ for fid in todo:
     s = get(st['fx'][fid][4])
     if s is None: continue
     p = parse(s)
-    if p is not None: st['ev'][fid] = p; n += 1
+    if p is None: p = {'h': '', 'a': '', 'g': [], 'raw': '', 'none': 1}  # page has no chronology: don't retry
+    st['ev'][fid] = p; n += 1
     if n % 10 == 0: save()
 save(); print('parsed', n, 'total', len(st['ev']), 'left', len([f for f in st['fx'] if f not in st['ev']]), flush=True)
