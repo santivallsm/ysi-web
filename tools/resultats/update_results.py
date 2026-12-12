@@ -10,7 +10,7 @@ UA = "Mozilla/5.0 (compatible; ysi-results/1.0)"
 s = open(APP, encoding='utf-8').read()
 
 # --- read DATA from the app with node
-i = s.find('const DATA={'); j = s.find('\nconst LG=DATA[LG0]')
+i = s.find('const DATA={'); j = s.find('\n/*', i)
 js = s[i:j].replace('const DATA=', 'DATA=', 1)
 out = subprocess.run(['node', '-e', js + '\nprocess.stdout.write(JSON.stringify(Object.fromEntries(Object.entries(DATA).map(([k,d])=>[k,{FX:d.FX,T:Object.fromEntries(Object.entries(d.T).map(([c,v])=>[c,[v[0],v[1]]]))}]))))'],
                      capture_output=True, text=True, check=True).stdout
