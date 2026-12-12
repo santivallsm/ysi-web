@@ -219,7 +219,7 @@ td.pts{font:800 20px "Barlow Condensed",sans-serif}
 td.fm,th.fm{text-align:left;padding-inline:3px}
 td.fm i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:2px;vertical-align:middle}
 .fw{background:#18a957}.fd{background:#f4c21a}.fl{background:#e2231a}
-@media (max-width:440px){#tb td:nth-child(6),#tb td:nth-child(7),#tb td:nth-child(8),thead th:nth-child(6),thead th:nth-child(7),thead th:nth-child(8){display:none}td.fm i{width:8px;height:8px;margin-right:1.5px}}
+@media (max-width:440px){#tb td:nth-child(6),#tb td:nth-child(7),#tb td:nth-child(8),table:has(#tb) thead th:nth-child(6),table:has(#tb) thead th:nth-child(7),table:has(#tb) thead th:nth-child(8){display:none}td.fm i{width:8px;height:8px;margin-right:1.5px}}
 .rvpick button[aria-pressed=true]{background:color-mix(in srgb,#e0218a 18%,transparent);box-shadow:inset 0 0 0 2.5px #e0218a}
 .rvpick button{position:relative}.rpn{position:absolute;top:4px;left:6px;font:800 12px "Barlow Condensed",sans-serif;color:var(--mute)}
 .rvdone{position:sticky;bottom:14px;display:block;width:100%;margin-top:16px;padding:14px;font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
@@ -322,7 +322,7 @@ table.grx td.pr{color:#7fb4ff;font-style:italic}table.grx tr.me th,table.grx th.
 .cmpc{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 .cmpc button{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:2px 9px 2px 3px;font:600 12px Barlow,sans-serif;cursor:pointer}
 .cmpc button svg{width:18px;height:18px}.cmpc button[aria-pressed=true]{border:2px solid var(--c);background:var(--soft)}
-@media(max-width:1500px){.xg3{grid-template-columns:1fr 1fr}.xg3>div:first-child{grid-column:1/-1}}
+@media(max-width:1500px){.xg3{grid-template-columns:minmax(0,1fr)}.xg3>div:first-child{grid-column:1/-1}}
 .b2 .cdy,.b2 .cdr{position:static;display:inline-block;width:8px;height:11px;border-radius:2px;vertical-align:-1px;background:#f4c21a}.b2 .cdr{background:#e2231a}
 table.grx tr.me td:not(.gw):not(.gd):not(.gl):not(.pr):not(.x){background:color-mix(in srgb,var(--top) 12%,var(--card))}
 .dtb{display:none}.onbX{position:fixed;top:14px;right:18px;z-index:25;width:42px;height:42px;border-radius:50%;background:var(--soft);color:var(--ink);font-size:18px;font-weight:800}
@@ -370,6 +370,7 @@ table.grx tr.me td:not(.gw):not(.gd):not(.gl):not(.pr):not(.x){background:color-
 @media(max-width:1099px){nav.tabs button{font-size:12.5px;padding:0 2px;text-align:center;line-height:1.1}
  #vS .sgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}#vS .sgrid>*{min-width:0;overflow-x:auto}
  #vS .sidx{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px}#vS .sidx>*{flex:none}}
+.xg3>div{min-width:0}
 </style>
 </head>
 <body>
