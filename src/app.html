@@ -356,6 +356,7 @@ table.grx tr.me td:not(.gw):not(.gd):not(.gl):not(.pr):not(.x){background:color-
  .pick button{min-height:104px;font-size:14px}.pick button svg{width:52px;height:52px}
 }
 @media(min-width:1100px) and (max-width:1500px){main{grid-template-columns:minmax(310px,.62fr) 1.3fr!important}.dteam b{font-size:32px}.dtb button{padding:0 14px!important;font-size:14px!important}}
+#snd{position:fixed;left:14px;bottom:14px;z-index:9999;width:46px;height:46px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35)}#snd.off{opacity:.7}
 </style>
 </head>
 <body>
@@ -871,6 +872,47 @@ $('onbRD').onclick=()=>{$('onb').hidden=true;$('onbS3').hidden=true;changed();if
 $('rvE').onclick=()=>openRv(false);
 }
 
+/* stadium sound (synthesised, no recordings) */
+(()=>{const $=id=>document.getElementById(id);const sp=$('splash'),onb=$('onb');
+ const vis=()=>(document.body.contains(sp)&&!sp.classList.contains('out'))||(onb&&!onb.hidden);
+ if(!vis())return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ let on=true;try{on=localStorage.getItem('ysi-snd')!=='0'}catch(e){}
+ const btn=document.createElement('button');btn.id='snd';btn.type='button';document.body.appendChild(btn);
+ let ac=null,master=null,timers=[],started=false,stopped=false;
+ const paint=()=>{btn.textContent=on?'🔊':'🔇';btn.setAttribute('aria-label',on?'Silencia':'So');btn.classList.toggle('off',!on)};paint();
+ const noiseBuf=()=>{const n=ac.sampleRate*2,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let b0=0,b1=0,b2=0;for(let i=0;i<n;i++){const w=Math.random()*2-1;b0=.99765*b0+w*.099;b1=.963*b1+w*.2965;b2=.57*b2+w*1.0526;d[i]=(b0+b1+b2+w*.1848)*.2}return b};
+ let NB=null;
+ const crowd=()=>{const s=ac.createBufferSource();s.buffer=NB;s.loop=true;const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=900;bp.Q.value=.6;
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;const g=ac.createGain();g.gain.value=.0;
+  const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.13;lg.gain.value=.12;lfo.connect(lg);lg.connect(g.gain);
+  s.connect(bp);bp.connect(lp);lp.connect(g);g.connect(master);s.start();lfo.start();g.gain.setTargetAtTime(.42,ac.currentTime,1.2);
+  const r=ac.createBufferSource();r.buffer=NB;r.loop=true;r.playbackRate.value=.5;const rl=ac.createBiquadFilter();rl.type='lowpass';rl.frequency.value=260;const rg=ac.createGain();rg.gain.value=.5;r.connect(rl);rl.connect(rg);rg.connect(master);r.start()};
+ const kick=t=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(130,t);o.frequency.exponentialRampToValueAtTime(42,t+.22);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.95,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+.45);o.connect(g);g.connect(master);o.start(t);o.stop(t+.5)};
+ const clap=t=>{for(let k=0;k<4;k++){const s=ac.createBufferSource();s.buffer=NB;const hp=ac.createBiquadFilter();hp.type='bandpass';hp.frequency.value=1300+Math.random()*900;hp.Q.value=.9;
+  const g=ac.createGain(),tt=t+Math.random()*.035;g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(.22,tt+.004);g.gain.exponentialRampToValueAtTime(.001,tt+.13);
+  s.connect(hp);hp.connect(g);g.connect(master);s.start(tt,Math.random()*1.5,.2)}};
+ const ooh=t=>{const g=ac.createGain(),f=ac.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(500,t);f.frequency.linearRampToValueAtTime(800,t+1.6);f.Q.value=2.5;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.7);g.gain.linearRampToValueAtTime(0,t+2.6);f.connect(g);g.connect(master);
+  [196,198.5,247,293.7,294.9].forEach(fr=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(fr,t);o.frequency.linearRampToValueAtTime(fr*1.06,t+1.4);o.connect(f);o.start(t);o.stop(t+2.7)})};
+ const beat=60/104;let next=0,bar=0;
+ const sched=()=>{if(stopped)return;while(next<ac.currentTime+.6){const t=next;
+   /* dum . dum . dum-dum-dum . | claps on the off-beats */
+   [0,1,2,2.5,3].forEach(x=>kick(t+x*beat));[.5,1.5,3.5].forEach(x=>clap(t+x*beat));if(bar%4===3)ooh(t+beat);
+   next+=4*beat;bar++}timers.push(setTimeout(sched,200))};
+ const start=()=>{if(started||!on)return;started=true;try{ac=new AC();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);NB=noiseBuf();
+   const go=()=>{master.gain.setTargetAtTime(.55,ac.currentTime,.6);crowd();next=ac.currentTime+.3;sched()};
+   if(ac.state==='suspended')ac.resume().then(go,()=>{started=false});else go()}catch(e){started=false}};
+ const stop=()=>{if(stopped)return;stopped=true;timers.forEach(clearTimeout);if(ac&&master){master.gain.setTargetAtTime(0,ac.currentTime,.7);setTimeout(()=>ac.close().catch(()=>{}),3500)}btn.remove();
+  ['pointerdown','touchend','keydown','click'].forEach(e=>removeEventListener(e,gest,true))};
+ const gest=()=>{if(!started&&on)start()};
+ ['pointerdown','touchend','keydown','click'].forEach(e=>addEventListener(e,gest,true));
+ btn.addEventListener('click',e=>{e.stopPropagation();on=!on;try{localStorage.setItem('ysi-snd',on?'1':'0')}catch(x){}paint();
+  if(on){if(!started)start();else if(master)master.gain.setTargetAtTime(.55,ac.currentTime,.3)}else if(master)master.gain.setTargetAtTime(0,ac.currentTime,.2)});
+ btn.addEventListener('pointerdown',e=>e.stopPropagation());
+ start();
+ const chk=()=>{if(!vis())stop()};const mo=new MutationObserver(chk);mo.observe(document.body,{childList:true});mo.observe(sp,{attributes:true,attributeFilter:['class']});if(onb)mo.observe(onb,{attributes:true,attributeFilter:['hidden']});
+ setTimeout(stop,90000)})();
 /* desktop section nav */
 (()=>{const $=id=>document.getElementById(id),DK=matchMedia('(min-width:1100px)');const nv=$('dnav');nv.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='top'){window.scrollTo({top:0,behavior:'smooth'});return}const el=$(g);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
  const mark=()=>{if(!DK.matches)return;const y=nv.getBoundingClientRect().bottom+60;const ids=['vJ','vT','vE','vS'].filter(id=>$(id)&&!$(id).hidden);const tp=ids.map(id=>$(id).getBoundingClientRect().top);
