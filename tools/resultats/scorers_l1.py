@@ -3,8 +3,8 @@ Writes /*SCL1*/const SCL1={code:[[name,goals,assists,pens],...]};/*SCL1*/ into t
 import re, sys, json, time, html, urllib.request, subprocess, unicodedata, difflib
 APP = sys.argv[1]; UA = "Mozilla/5.0 (compatible; ysi-results/1.0)"
 s = open(APP, encoding='utf-8').read()
-i = s.find('const DATA={'); j = s.find('\n/*FINS*/')
-T = json.loads(subprocess.run(['node', '-e', s[i:j].replace('const DATA=', 'DATA=', 1) + '\nprocess.stdout.write(JSON.stringify(DATA.L1.T))'], capture_output=True, text=True, check=True).stdout)
+i = s.find('const DATA={'); j = s.find('\n/*', i)
+T = json.loads(subprocess.run(['node'], input=s[i:j].replace('const DATA=', 'DATA=', 1) + '\nprocess.stdout.write(JSON.stringify(DATA.L1.T))', capture_output=True, text=True, check=True).stdout)
 def norm(x):
     x = unicodedata.normalize('NFKD', x).encode('ascii', 'ignore').decode().lower()
     x = re.sub(r'\b(cf|fc|cd|rcd|rc|ud|sd|ad|ca|club|c\.f\.|f\.c\.|de|rc\.d\.)\b', ' ', x)
