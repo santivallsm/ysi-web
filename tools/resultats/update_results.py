@@ -52,6 +52,14 @@ def ld_starts(page):
                 except Exception: pass
     return out
 
+REFS = []  # (time printed on a card, its real UTC kickoff) from every page read in this run
+
+def printed_to_utc(t):
+    """Card times are printed in the visitor's time zone (it changes with the server's IP), so read the offset
+    from the closest match whose exact time is known. None when there is no such match within 14 days."""
+    near = min(REFS, key=lambda x: abs(x[0] - t), default=None)
+    return t + near[1] - near[0] if near and abs(near[0] - t) <= 14 * 86400 else None
+
 def parse(page):
     res = []
     ko = ld_starts(page)
@@ -64,17 +72,19 @@ def parse(page):
         alts = list(dict.fromkeys(re.findall(r'alt="(?:Escudo de )?([^"]+)"', body)))
         sc = re.findall(r'score"><span[^>]*>(\d+)<', body)
         href = re.search(r'href="([^"]+)"', m.group(0)).group(1)
-        kt = ko.get(href)
-        if not kt:  # no schema.org time: page date header + card time, which the site prints in UTC-6
-            dh = re.findall(r'<time datetime="(\d{4}-\d{2}-\d{2})"', page[max(0, m.start() - 20000):m.start()])
-            tm = re.search(r'(?:mobile|desktop)-time">\s*(\d{1,2}):(\d{2})\s*<', body)
-            if dh and tm:
-                try: kt = int(datetime.fromisoformat(f'{dh[-1]}T{int(tm.group(1)):02d}:{tm.group(2)}:00-06:00').timestamp())
-                except Exception: kt = None
-        res.append(dict(ko=kt, st=st.group(1), hid=tids[0] if tids else None, aid=tids[1] if len(tids) > 1 else None,
+        kt = ko.get(href); pt = None
+        dh = re.findall(r'<time datetime="(\d{4}-\d{2}-\d{2})"', page[max(0, m.start() - 20000):m.start()])
+        tm = re.search(r'(?:mobile|desktop)-time">\s*(\d{1,2}):(\d{2})\s*<', body)
+        if dh and tm:
+            try: pt = int(datetime.fromisoformat(f'{dh[-1]}T{int(tm.group(1)):02d}:{tm.group(2)}:00+00:00').timestamp())
+            except Exception: pass
+        if kt and pt: REFS.append((pt, kt))
+        res.append(dict(ko=kt, pt=pt, st=st.group(1), hid=tids[0] if tids else None, aid=tids[1] if len(tids) > 1 else None,
                         hn=H.unescape((hn.group(1) if hn else (alts[0] if alts else '')).strip()),
                         an=H.unescape((an.group(1) if an else (alts[1] if len(alts) > 1 else '')).strip()),
                         hg=int(sc[0]) if len(sc) >= 2 else None, ag=int(sc[1]) if len(sc) >= 2 else None))
+    for x in res:
+        if not x['ko'] and x['pt']: x['ko'] = printed_to_utc(x['pt'])  # still None: the app keeps the time it had
     return res
 
 def norm(x):
